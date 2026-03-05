@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controllers.client.FaceRegistrationController"
+            prefWidth="580" prefHeight="520"
+            style="-fx-background-color:#0F172A;">
+
+    <!-- HEADER -->
+    <top>
+        <VBox alignment="CENTER" spacing="6"
+              style="-fx-padding:22;
+                     -fx-background-color:rgba(255,255,255,0.05);
+                     -fx-border-color:rgba(255,255,255,0.1); -fx-border-width:0 0 1 0;">
+            <Label text="📸 Enregistrer mon visage — Face ID"
+                   style="-fx-text-fill:white; -fx-font-size:20px; -fx-font-weight:bold;"/>
+            <Label text="Cette photo sera utilisée pour vérifier votre identité lors des transactions"
+                   style="-fx-text-fill:rgba(255,255,255,0.6); -fx-font-size:12px;"/>
+        </VBox>
+    </top>
+
+    <!-- BODY -->
+    <center>
+        <VBox spacing="20" alignment="CENTER" style="-fx-padding:28;">
+
+            <!-- Camera preview -->
+            <StackPane prefWidth="380" prefHeight="285"
+                       style="-fx-background-color:black;
+                              -fx-background-radius:16;
+                              -fx-effect:dropshadow(gaussian,rgba(34,89,214,0.5),30,0,0,0);
+                              -fx-border-color:#2259d6; -fx-border-width:2; -fx-border-radius:16;">
+                <ImageView fx:id="cameraView" fitWidth="380" fitHeight="285" preserveRatio="true"/>
+                <Label text="Initialisation de la caméra…"
+                       style="-fx-text-fill:rgba(255,255,255,0.4); -fx-font-size:13px;"/>
+            </StackPane>
+
+            <!-- Status -->
+            <Label fx:id="statusLabel"
+                   text=""
+                   wrapText="true"
+                   alignment="CENTER"
+                   style="-fx-text-fill:rgba(255,255,255,0.75); -fx-font-size:13px;"/>
+
+            <!-- Buttons -->
+            <HBox spacing="16" alignment="CENTER">
+                <Button fx:id="btnCapture" text="📷 Enregistrer mon visage"
+                        onAction="#handleRegister"
+                        prefWidth="230" prefHeight="44"
+                        style="-fx-background-color:linear-gradient(to right, #2259d6, #2c83fe);
+                               -fx-text-fill:white; -fx-font-weight:bold; -fx-font-size:14px;
+                               -fx-background-radius:22;
+                               -fx-effect:dropshadow(gaussian,rgba(34,89,214,0.4),14,0,0,4);"/>
+                <Button text="Annuler" onAction="#handleCancel"
+                        style="-fx-background-color:rgba(255,255,255,0.08);
+                               -fx-text-fill:rgba(255,255,255,0.6);
+                               -fx-background-radius:22; -fx-padding:10 22;
+                               -fx-cursor:hand;"/>
+            </HBox>
+
+        </VBox>
+    </center>
+
+</BorderPane>

@@ -1,0 +1,473 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
+<?import javafx.scene.web.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" 
+      fx:controller="controllers.client.ClientDashboardController"
+      prefHeight="800.0" prefWidth="1300.0" 
+      style="-fx-background-color: #f8fafc;">
+    
+    <top>
+        <HBox alignment="CENTER" style="-fx-background-color: white; -fx-padding: 0 40; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 10, 0, 0, 2);" 
+              prefHeight="70">
+            
+            <HBox alignment="CENTER_LEFT" spacing="12" HBox.hgrow="NEVER">
+                <ImageView fitHeight="40" fitWidth="40" preserveRatio="true">
+                    <Image url="@../../assets/unibank-plus.png"/>
+                </ImageView>
+                <Label text="Unibank+" style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #2259d6;"/>
+            </HBox>
+            
+            <Region HBox.hgrow="ALWAYS"/>
+            
+            <ScrollPane fitToHeight="true" hbarPolicy="NEVER" vbarPolicy="NEVER" HBox.hgrow="ALWAYS"
+                        style="-fx-background: transparent; -fx-background-color: transparent; -fx-border-color: transparent; -fx-padding: 0;">
+                <HBox alignment="CENTER" spacing="8" style="-fx-padding: 0 10;">
+                    <Button fx:id="btnHome" onAction="#showHome" 
+                            style="-fx-background-color: #eef2ff; -fx-text-fill: #2259d6; -fx-font-size: 13px; -fx-font-weight: 600; -fx-padding: 10 18; -fx-background-radius: 8; -fx-cursor: hand;">
+                        <graphic>
+                            <HBox spacing="8" alignment="CENTER">
+                                <Label text="🏠" style="-fx-font-size: 14px;"/>
+                                <Label text="Accueil" style="-fx-text-fill: #2259d6; -fx-font-size: 13px; -fx-font-weight: 600;"/>
+                            </HBox>
+                        </graphic>
+                    </Button>
+                    
+                    <Button fx:id="btnAccount" onAction="#showAccount" 
+                            style="-fx-background-color: transparent; -fx-text-fill: #64748b; -fx-font-size: 13px; -fx-padding: 10 18; -fx-background-radius: 8; -fx-cursor: hand;">
+                        <graphic>
+                            <HBox spacing="8" alignment="CENTER">
+                                <Label text="💼" style="-fx-font-size: 14px;"/>
+                                <Label text="Gestion Compte" style="-fx-text-fill: #64748b; -fx-font-size: 13px;"/>
+                            </HBox>
+                        </graphic>
+                    </Button>
+                    
+                    <Button fx:id="btnCredit" onAction="#showCredit" 
+                            style="-fx-background-color: transparent; -fx-text-fill: #64748b; -fx-font-size: 13px; -fx-padding: 10 18; -fx-background-radius: 8; -fx-cursor: hand;">
+                        <graphic>
+                            <HBox spacing="8" alignment="CENTER">
+                                <Label text="💰" style="-fx-font-size: 14px;"/>
+                                <Label text="Gestion Crédit" style="-fx-text-fill: #64748b; -fx-font-size: 13px;"/>
+                            </HBox>
+                        </graphic>
+                    </Button>
+                    
+                    <Button fx:id="btnTransactions" onAction="#showTransactions" 
+                            style="-fx-background-color: transparent; -fx-text-fill: #64748b; -fx-font-size: 13px; -fx-padding: 10 18; -fx-background-radius: 8; -fx-cursor: hand;">
+                        <graphic>
+                            <HBox spacing="8" alignment="CENTER">
+                                <Label text="💸" style="-fx-font-size: 14px;"/>
+                                <Label text="Transactions" style="-fx-text-fill: #64748b; -fx-font-size: 13px;"/>
+                            </HBox>
+                        </graphic>
+                    </Button>
+
+                    <Button fx:id="btnReclamation" onAction="#showReclamation"
+                            style="-fx-background-color: transparent; -fx-text-fill: #64748b; -fx-font-size: 13px; -fx-padding: 10 18; -fx-background-radius: 8; -fx-cursor: hand;">
+                        <graphic>
+                            <HBox spacing="8" alignment="CENTER">
+                                <Label text="📢" style="-fx-font-size: 14px;"/>
+                                <Label text="Réclamations" style="-fx-text-fill: #64748b; -fx-font-size: 13px;"/>
+                            </HBox>
+                        </graphic>
+                    </Button>
+
+                    <Button fx:id="btnCard" onAction="#showCard" 
+                            style="-fx-background-color: transparent; -fx-text-fill: #64748b; -fx-font-size: 13px; -fx-padding: 10 18; -fx-background-radius: 8; -fx-cursor: hand;">
+                        <graphic>
+                            <HBox spacing="8" alignment="CENTER">
+                                <Label text="💳" style="-fx-font-size: 14px;"/>
+                                <Label text="Gestion Carte" style="-fx-text-fill: #64748b; -fx-font-size: 13px;"/>
+                            </HBox>
+                        </graphic>
+                    </Button>
+                    
+                    <Button fx:id="btnMap" onAction="#showMap" 
+                            style="-fx-background-color: transparent; -fx-text-fill: #64748b; -fx-font-size: 13px; -fx-padding: 10 18; -fx-background-radius: 8; -fx-cursor: hand;">
+                        <graphic>
+                            <HBox spacing="8" alignment="CENTER">
+                                <Label text="📍" style="-fx-font-size: 14px;"/>
+                                <Label text="Nos Agences" style="-fx-text-fill: #64748b; -fx-font-size: 13px;"/>
+                            </HBox>
+                        </graphic>
+                    </Button>
+                </HBox>
+            </ScrollPane>
+            
+            <Region HBox.hgrow="ALWAYS"/>
+            
+            <HBox alignment="CENTER_RIGHT" spacing="20">
+                <Button fx:id="btnProfile" onAction="#showProfile" 
+                        style="-fx-background-color: transparent; -fx-padding: 5 12; -fx-cursor: hand;">
+                    <graphic>
+                        <HBox spacing="10" alignment="CENTER">
+                            <StackPane prefWidth="38" prefHeight="38">
+                                <Circle radius="19" style="-fx-fill: linear-gradient(to bottom right, #2259d6, #2c83fe);"/>
+                                <Label fx:id="avatarLabel" text="JD" style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+                            </StackPane>
+                            <Label text="Mon Profil" style="-fx-text-fill: #1e293b; -fx-font-size: 13px; -fx-font-weight: 500;"/>
+                        </HBox>
+                    </graphic>
+                </Button>
+                
+                <Button onAction="#handleLogout" 
+                        style="-fx-background-color: transparent; -fx-text-fill: #dc2626; -fx-font-size: 13px; -fx-font-weight: 500; -fx-padding: 8 16; -fx-cursor: hand;">
+                    <graphic>
+                        <Label text="Déconnecter" style="-fx-text-fill: #dc2626; -fx-font-size: 13px; -fx-font-weight: 500;"/>
+                    </graphic>
+                </Button>
+            </HBox>
+        </HBox>
+    </top>
+    
+    <center>
+        <StackPane fx:id="contentStack">
+            
+            <VBox fx:id="homeView" visible="true" managed="true">
+                <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" 
+                            style="-fx-background-color: transparent; -fx-background: transparent; -fx-border-color: transparent;">
+                    <VBox spacing="25" style="-fx-padding: 0;">
+                        
+                        <VBox alignment="CENTER_LEFT" spacing="8"
+                              style="-fx-background-color: linear-gradient(to right, #2259d6, #2c83fe); -fx-padding: 40 50;">
+                            <Label text="Bienvenue sur votre espace bancaire" 
+                                   style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+                            <Label text="Gérez vos finances en toute simplicité" 
+                                   style="-fx-font-size: 15px; -fx-text-fill: rgba(255,255,255,0.85);"/>
+                        </VBox>
+                        
+                        <VBox spacing="25" style="-fx-padding: 30 50;">
+                            
+                            <HBox spacing="25">
+                                <VBox HBox.hgrow="ALWAYS" spacing="12"
+                                      style="-fx-background-color: white; -fx-padding: 25; -fx-background-radius: 16; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 10, 0, 0, 3);">
+                                    <HBox alignment="CENTER_LEFT">
+                                        <VBox alignment="CENTER" prefWidth="50" prefHeight="50" 
+                                              style="-fx-background-color: #dbeafe; -fx-background-radius: 12;">
+                                            <Label text="💵" style="-fx-font-size: 22px;"/>
+                                        </VBox>
+                                        <Region HBox.hgrow="ALWAYS"/>
+                                        <Label text="+12.5%" style="-fx-background-color: #dcfce7; -fx-text-fill: #16a34a; -fx-font-size: 12px; -fx-font-weight: 600; -fx-padding: 4 10; -fx-background-radius: 12;"/>
+                                    </HBox>
+                                    <VBox spacing="4">
+                                        <Label text="Solde Total" style="-fx-font-size: 14px; -fx-text-fill: #64748b;"/>
+                                        <Label fx:id="balanceLabel" text="45,820.50 DT" 
+                                               style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #1e293b;"/>
+                                    </VBox>
+                                </VBox>
+                                
+                                <VBox HBox.hgrow="ALWAYS" spacing="12"
+                                      style="-fx-background-color: white; -fx-padding: 25; -fx-background-radius: 16; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 10, 0, 0, 3);">
+                                    <HBox alignment="CENTER_LEFT">
+                                        <VBox alignment="CENTER" prefWidth="50" prefHeight="50" 
+                                              style="-fx-background-color: #d1fae5; -fx-background-radius: 12;">
+                                            <Label text="⬇️" style="-fx-font-size: 22px;"/>
+                                        </VBox>
+                                        <Region HBox.hgrow="ALWAYS"/>
+                                        <Label text="+8.2%" style="-fx-background-color: #dcfce7; -fx-text-fill: #16a34a; -fx-font-size: 12px; -fx-font-weight: 600; -fx-padding: 4 10; -fx-background-radius: 12;"/>
+                                    </HBox>
+                                    <VBox spacing="4">
+                                        <Label text="Revenus ce mois" style="-fx-font-size: 14px; -fx-text-fill: #64748b;"/>
+                                        <Label fx:id="incomeLabel" text="11,100.00 DT" 
+                                               style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #1e293b;"/>
+                                    </VBox>
+                                </VBox>
+                                
+                                <VBox HBox.hgrow="ALWAYS" spacing="12"
+                                      style="-fx-background-color: white; -fx-padding: 25; -fx-background-radius: 16; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 10, 0, 0, 3);">
+                                    <HBox alignment="CENTER_LEFT">
+                                        <VBox alignment="CENTER" prefWidth="50" prefHeight="50" 
+                                              style="-fx-background-color: #fee2e2; -fx-background-radius: 12;">
+                                            <Label text="⬆️" style="-fx-font-size: 22px;"/>
+                                        </VBox>
+                                        <Region HBox.hgrow="ALWAYS"/>
+                                        <Label text="-3.1%" style="-fx-background-color: #fee2e2; -fx-text-fill: #dc2626; -fx-font-size: 12px; -fx-font-weight: 600; -fx-padding: 4 10; -fx-background-radius: 12;"/>
+                                    </HBox>
+                                    <VBox spacing="4">
+                                        <Label text="Dépenses ce mois" style="-fx-font-size: 14px; -fx-text-fill: #64748b;"/>
+                                        <Label fx:id="expenseLabel" text="3,750.00 DT" 
+                                               style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #1e293b;"/>
+                                    </VBox>
+                                </VBox>
+                            </HBox>
+                            
+                            <VBox spacing="20">
+                                <Label text="Activité Récente" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #1e293b;"/>
+                                
+                                <HBox spacing="25">
+                                    <VBox HBox.hgrow="ALWAYS" spacing="8"
+                                          style="-fx-background-color: white; -fx-padding: 25; -fx-background-radius: 16; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 10, 0, 0, 3);">
+                                        <Label text="Virements effectués" style="-fx-font-size: 14px; -fx-text-fill: #64748b;"/>
+                                        <HBox alignment="CENTER_LEFT" spacing="8">
+                                            <Label fx:id="transferCountLabel" text="12" 
+                                                   style="-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: #1e293b;"/>
+                                            <Label text="Ce mois" style="-fx-font-size: 13px; -fx-text-fill: #94a3b8;"/>
+                                        </HBox>
+                                    </VBox>
+                                    
+                                    <VBox HBox.hgrow="ALWAYS" spacing="8"
+                                          style="-fx-background-color: white; -fx-padding: 25; -fx-background-radius: 16; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 10, 0, 0, 3);">
+                                        <Label text="Retraits" style="-fx-font-size: 14px; -fx-text-fill: #64748b;"/>
+                                        <HBox alignment="CENTER_LEFT" spacing="8">
+                                            <Label fx:id="withdrawCountLabel" text="5" 
+                                                   style="-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: #1e293b;"/>
+                                            <Label text="Ce mois" style="-fx-font-size: 13px; -fx-text-fill: #94a3b8;"/>
+                                        </HBox>
+                                    </VBox>
+                                    
+                                    <VBox HBox.hgrow="ALWAYS" spacing="8"
+                                          style="-fx-background-color: white; -fx-padding: 25; -fx-background-radius: 16; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 10, 0, 0, 3);">
+                                        <Label text="Dépôts" style="-fx-font-size: 14px; -fx-text-fill: #64748b;"/>
+                                        <HBox alignment="CENTER_LEFT" spacing="8">
+                                            <Label fx:id="depositCountLabel" text="3" 
+                                                   style="-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: #1e293b;"/>
+                                            <Label text="Ce mois" style="-fx-font-size: 13px; -fx-text-fill: #94a3b8;"/>
+                                        </HBox>
+                                    </VBox>
+                                </HBox>
+                            </VBox>
+                            
+                            <VBox spacing="20">
+                                <HBox alignment="CENTER_LEFT">
+                                    <Label text="Actions rapides" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #1e293b;" HBox.hgrow="ALWAYS"/>
+                                </HBox>
+                                
+                                <HBox spacing="20">
+                                    <VBox alignment="CENTER" spacing="12" prefWidth="140"
+                                          style="-fx-background-color: white; -fx-padding: 25; -fx-background-radius: 16; -fx-cursor: hand; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 10, 0, 0, 3);">
+                                        <VBox alignment="CENTER" prefWidth="55" prefHeight="55" 
+                                              style="-fx-background-color: #dbeafe; -fx-background-radius: 50;">
+                                            <Label text="↔️" style="-fx-font-size: 24px;"/>
+                                        </VBox>
+                                        <Label text="Virement" style="-fx-font-size: 14px; -fx-font-weight: 600; -fx-text-fill: #1e293b;"/>
+                                    </VBox>
+                                    
+                                    <VBox alignment="CENTER" spacing="12" prefWidth="140"
+                                          style="-fx-background-color: white; -fx-padding: 25; -fx-background-radius: 16; -fx-cursor: hand; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 10, 0, 0, 3);">
+                                        <VBox alignment="CENTER" prefWidth="55" prefHeight="55" 
+                                              style="-fx-background-color: #d1fae5; -fx-background-radius: 50;">
+                                            <Label text="➕" style="-fx-font-size: 24px;"/>
+                                        </VBox>
+                                        <Label text="Dépôt" style="-fx-font-size: 14px; -fx-font-weight: 600; -fx-text-fill: #1e293b;"/>
+                                    </VBox>
+                                    
+                                    <VBox alignment="CENTER" spacing="12" prefWidth="140"
+                                          style="-fx-background-color: white; -fx-padding: 25; -fx-background-radius: 16; -fx-cursor: hand; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 10, 0, 0, 3);">
+                                        <VBox alignment="CENTER" prefWidth="55" prefHeight="55" 
+                                              style="-fx-background-color: #fee2e2; -fx-background-radius: 50;">
+                                            <Label text="➖" style="-fx-font-size: 24px;"/>
+                                        </VBox>
+                                        <Label text="Retrait" style="-fx-font-size: 14px; -fx-font-weight: 600; -fx-text-fill: #1e293b;"/>
+                                    </VBox>
+                                    
+                                    <VBox alignment="CENTER" spacing="12" prefWidth="140"
+                                          style="-fx-background-color: white; -fx-padding: 25; -fx-background-radius: 16; -fx-cursor: hand; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 10, 0, 0, 3);">
+                                        <VBox alignment="CENTER" prefWidth="55" prefHeight="55" 
+                                              style="-fx-background-color: #dbeafe; -fx-background-radius: 50;">
+                                            <Label text="📄" style="-fx-font-size: 24px;"/>
+                                        </VBox>
+                                        <Label text="Relevé" style="-fx-font-size: 14px; -fx-font-weight: 600; -fx-text-fill: #1e293b;"/>
+                                    </VBox>
+                                    
+                                    <VBox alignment="CENTER" spacing="12" prefWidth="140"
+                                          style="-fx-background-color: white; -fx-padding: 25; -fx-background-radius: 16; -fx-cursor: hand; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 10, 0, 0, 3);">
+                                        <VBox alignment="CENTER" prefWidth="55" prefHeight="55" 
+                                              style="-fx-background-color: #fef3c7; -fx-background-radius: 50;">
+                                            <Label text="🕐" style="-fx-font-size: 24px;"/>
+                                        </VBox>
+                                        <Label text="Historique" style="-fx-font-size: 14px; -fx-font-weight: 600; -fx-text-fill: #1e293b;"/>
+                                    </VBox>
+                                </HBox>
+                            </VBox>
+                            
+                            <VBox spacing="15" style="-fx-padding: 0 0 30 0;">
+                                <HBox alignment="CENTER_LEFT">
+                                    <Label text="Dernières transactions" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #1e293b;" HBox.hgrow="ALWAYS"/>
+                                    <Button text="Voir tout" style="-fx-background-color: transparent; -fx-text-fill: #2259d6; -fx-font-size: 13px; -fx-font-weight: 600; -fx-cursor: hand;"/>
+                                </HBox>
+                                
+                                <VBox fx:id="transactionsContainer" spacing="12"
+                                      style="-fx-background-color: white; -fx-padding: 20; -fx-background-radius: 16; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 10, 0, 0, 3);">
+                                    <VBox alignment="CENTER" spacing="15" style="-fx-padding: 40;">
+                                        <Label text="📥" style="-fx-font-size: 45px;"/>
+                                        <Label text="Aucune transaction récente" style="-fx-font-size: 15px; -fx-text-fill: #94a3b8;"/>
+                                    </VBox>
+                                </VBox>
+                            </VBox>
+                        </VBox>
+                    </VBox>
+                </ScrollPane>
+            </VBox>
+            
+            <VBox fx:id="profileView" visible="false" managed="false">
+                <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" 
+                            style="-fx-background-color: transparent; -fx-background: transparent; -fx-border-color: transparent;">
+                    <VBox spacing="0">
+                        
+                        <VBox alignment="CENTER" spacing="0"
+                              style="-fx-background-color: linear-gradient(to right, #2259d6, #2c83fe); -fx-padding: 50;">
+                            <StackPane prefWidth="100" prefHeight="100">
+                                <Circle radius="50" style="-fx-fill: white;"/>
+                                <Label fx:id="profileAvatarLabel" text="JD" 
+                                       style="-fx-font-size: 36px; -fx-font-weight: bold; -fx-text-fill: #2259d6;"/>
+                            </StackPane>
+                            <Region prefHeight="15"/>
+                            <Label fx:id="profileNameLabel" text="Jean Dupont" 
+                                   style="-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+                            <Label fx:id="profileEmailHeaderLabel" text="jean.dupont@email.com" 
+                                   style="-fx-font-size: 14px; -fx-text-fill: rgba(255,255,255,0.85);"/>
+                            <Region prefHeight="20"/>
+                            <HBox spacing="30" alignment="CENTER">
+                                <VBox alignment="CENTER" spacing="4">
+                                    <Label text="Client depuis" style="-fx-font-size: 12px; -fx-text-fill: rgba(255,255,255,0.7);"/>
+                                    <Label fx:id="memberSinceLabel" text="Janvier 2024" 
+                                           style="-fx-font-size: 14px; -fx-font-weight: 600; -fx-text-fill: white;"/>
+                                </VBox>
+                                <Rectangle width="1" height="35" style="-fx-fill: rgba(255,255,255,0.3);"/>
+                                <VBox alignment="CENTER" spacing="4">
+                                    <Label text="Type de compte" style="-fx-font-size: 12px; -fx-text-fill: rgba(255,255,255,0.7);"/>
+                                    <Label fx:id="profileAccountTypeLabel" text="Compte Courant" 
+                                           style="-fx-font-size: 14px; -fx-font-weight: 600; -fx-text-fill: white;"/>
+                                </VBox>
+                                <Rectangle width="1" height="35" style="-fx-fill: rgba(255,255,255,0.3);"/>
+                                <VBox alignment="CENTER" spacing="4">
+                                    <Label text="Statut" style="-fx-font-size: 12px; -fx-text-fill: rgba(255,255,255,0.7);"/>
+                                    <Label text="Actif" style="-fx-font-size: 14px; -fx-font-weight: 600; -fx-text-fill: #4ade80;"/>
+                                </VBox>
+                            </HBox>
+                        </VBox>
+                        
+                        <VBox spacing="25" style="-fx-padding: 40 80;">
+                            
+                            <VBox spacing="20"
+                                  style="-fx-background-color: white; -fx-padding: 30; -fx-background-radius: 16; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 10, 0, 0, 3);">
+                                <HBox spacing="12" alignment="CENTER_LEFT">
+                                    <Label text="👤" style="-fx-font-size: 20px;"/>
+                                    <Label text="Informations personnelles" 
+                                           style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #1e293b;"/>
+                                </HBox>
+                                
+                                <HBox spacing="40">
+                                    <VBox spacing="6" HBox.hgrow="ALWAYS">
+                                        <Label text="Prénom" style="-fx-font-size: 12px; -fx-text-fill: #64748b;"/>
+                                        <Label fx:id="profileFirstNameLabel" text="Jean" 
+                                               style="-fx-font-size: 15px; -fx-font-weight: 500; -fx-text-fill: #1e293b;"/>
+                                    </VBox>
+                                    <VBox spacing="6" HBox.hgrow="ALWAYS">
+                                        <Label text="Nom" style="-fx-font-size: 12px; -fx-text-fill: #64748b;"/>
+                                        <Label fx:id="profileLastNameLabel" text="Dupont" 
+                                               style="-fx-font-size: 15px; -fx-font-weight: 500; -fx-text-fill: #1e293b;"/>
+                                    </VBox>
+                                    <VBox spacing="6" HBox.hgrow="ALWAYS">
+                                        <Label text="CIN" style="-fx-font-size: 12px; -fx-text-fill: #64748b;"/>
+                                        <Label fx:id="profileCinLabel" text="12345678" 
+                                               style="-fx-font-size: 15px; -fx-font-weight: 500; -fx-text-fill: #1e293b;"/>
+                                    </VBox>
+                                </HBox>
+                                
+                                <Rectangle width="600" height="1" style="-fx-fill: #f1f5f9;"/>
+                                
+                                <HBox spacing="40">
+                                    <VBox spacing="6" HBox.hgrow="ALWAYS">
+                                        <Label text="Email" style="-fx-font-size: 12px; -fx-text-fill: #64748b;"/>
+                                        <HBox spacing="8" alignment="CENTER_LEFT">
+                                            <Label text="✉️" style="-fx-font-size: 14px;"/>
+                                            <Label fx:id="profileEmailLabel" text="jean.dupont@email.com" 
+                                                   style="-fx-font-size: 15px; -fx-font-weight: 500; -fx-text-fill: #1e293b;"/>
+                                        </HBox>
+                                    </VBox>
+                                    <VBox spacing="6" HBox.hgrow="ALWAYS">
+                                        <Label text="Téléphone" style="-fx-font-size: 12px; -fx-text-fill: #64748b;"/>
+                                        <HBox spacing="8" alignment="CENTER_LEFT">
+                                            <Label text="📞" style="-fx-font-size: 14px;"/>
+                                            <Label fx:id="profilePhoneLabel" text="+216 XX XXX XXX" 
+                                                   style="-fx-font-size: 15px; -fx-font-weight: 500; -fx-text-fill: #1e293b;"/>
+                                        </HBox>
+                                    </VBox>
+                                    <VBox spacing="6" HBox.hgrow="ALWAYS">
+                                        <Label text="Adresse" style="-fx-font-size: 12px; -fx-text-fill: #64748b;"/>
+                                        <HBox spacing="8" alignment="CENTER_LEFT">
+                                            <Label text="📍" style="-fx-font-size: 14px;"/>
+                                            <Label fx:id="profileAddressLabel" text="Non renseigné" 
+                                                   style="-fx-font-size: 15px; -fx-font-weight: 500; -fx-text-fill: #1e293b;"/>
+                                        </HBox>
+                                    </VBox>
+                                </HBox>
+                            </VBox>
+                            
+                            <VBox spacing="20"
+                                  style="-fx-background-color: white; -fx-padding: 30; -fx-background-radius: 16; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 10, 0, 0, 3);">
+                                <HBox spacing="12" alignment="CENTER_LEFT">
+                                    <Label text="🏦" style="-fx-font-size: 20px;"/>
+                                    <Label text="Informations bancaires" 
+                                           style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #1e293b;"/>
+                                </HBox>
+                                
+                                <HBox spacing="40">
+                                    <VBox spacing="6" HBox.hgrow="ALWAYS">
+                                        <Label text="Numéro de compte" style="-fx-font-size: 12px; -fx-text-fill: #64748b;"/>
+                                        <Label fx:id="profileAccountNumberLabel" text="**** **** **** 1234" 
+                                               style="-fx-font-size: 15px; -fx-font-weight: 500; -fx-text-fill: #1e293b;"/>
+                                    </VBox>
+                                    <VBox spacing="6" HBox.hgrow="ALWAYS">
+                                        <Label text="Type de compte" style="-fx-font-size: 12px; -fx-text-fill: #64748b;"/>
+                                        <Label fx:id="profileBankAccountTypeLabel" text="Compte Courant" 
+                                               style="-fx-font-size: 15px; -fx-font-weight: 500; -fx-text-fill: #1e293b;"/>
+                                    </VBox>
+                                    <VBox spacing="6" HBox.hgrow="ALWAYS">
+                                        <Label text="RIB" style="-fx-font-size: 12px; -fx-text-fill: #64748b;"/>
+                                        <Label fx:id="profileRibLabel" text="TN59 **** **** **** ****" 
+                                               style="-fx-font-size: 15px; -fx-font-weight: 500; -fx-text-fill: #1e293b;"/>
+                                    </VBox>
+                                </HBox>
+                            </VBox>
+                            
+                            <VBox spacing="20"
+                                  style="-fx-background-color: white; -fx-padding: 30; -fx-background-radius: 16; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 10, 0, 0, 3);">
+                                <HBox spacing="12" alignment="CENTER_LEFT">
+                                    <Label text="🛡️" style="-fx-font-size: 20px;"/>
+                                    <Label text="Sécurité" 
+                                           style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #1e293b;"/>
+                                </HBox>
+                                
+                                <HBox spacing="20">
+                                    <Button text="Changer le mot de passe" onAction="#handleChangePassword"
+                                            style="-fx-background-color: #f1f5f9; -fx-text-fill: #1e293b; -fx-font-size: 13px; -fx-font-weight: 600; -fx-padding: 12 24; -fx-background-radius: 8; -fx-cursor: hand;">
+                                        <graphic>
+                                            <Label text="🔑" style="-fx-font-size: 14px;"/>
+                                        </graphic>
+                                    </Button>
+                                    <Button text="Modifier l'email" onAction="#handleChangeEmail"
+                                            style="-fx-background-color: #f1f5f9; -fx-text-fill: #1e293b; -fx-font-size: 13px; -fx-font-weight: 600; -fx-padding: 12 24; -fx-background-radius: 8; -fx-cursor: hand;">
+                                        <graphic>
+                                            <Label text="✉️" style="-fx-font-size: 14px;"/>
+                                        </graphic>
+                                    </Button>
+                                </HBox>
+                            </VBox>
+                        </VBox>
+                    </VBox>
+                </ScrollPane>
+            </VBox>
+            
+            <fx:include fx:id="accountView" source="client_account.fxml" visible="false" managed="false"/>
+            
+            <fx:include fx:id="creditView" source="client_credit.fxml" visible="false" managed="false"/>
+            
+            <fx:include fx:id="transactionsView" source="client_transactions.fxml" visible="false" managed="false"/>
+            <VBox fx:id="reclamationView" visible="false" managed="false" />
+
+            <fx:include fx:id="cardView" source="client_carte.fxml" visible="false" managed="false"/>
+            
+            <VBox fx:id="mapView" visible="false" managed="false">
+            </VBox>
+            
+        </StackPane>
+    </center>
+</BorderPane>

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="controllers.admin.AdminCarteController"
+      spacing="0"
+      style="-fx-background-color:#F5F7FA;">
+
+    <!-- HEADER -->
+    <VBox alignment="CENTER_LEFT" spacing="4"
+          style="-fx-padding:22 30;
+                 -fx-background-color:white;
+                 -fx-border-color:#E2E8F0; -fx-border-width:0 0 1 0;">
+        <Label text="💳 Gestion des Cartes Bancaires"
+               style="-fx-font-size:22px; -fx-font-weight:bold; -fx-text-fill:#0F2A44;"/>
+        <Label text="Approuver, refuser ou bloquer les demandes des clients"
+               style="-fx-font-size:12px; -fx-text-fill:#64748B;"/>
+    </VBox>
+
+    <!-- TOOLBAR + TABLE -->
+    <VBox spacing="16" style="-fx-padding:24;" VBox.vgrow="ALWAYS">
+
+        <HBox spacing="12" alignment="CENTER_LEFT">
+            <Button text="✅ Approuver" onAction="#approveCarte"
+                    style="-fx-background-color:#22C55E; -fx-text-fill:white;
+                           -fx-background-radius:10; -fx-padding:8 18; -fx-font-weight:bold;"/>
+            <Button text="❌ Refuser" onAction="#refuseCarte"
+                    style="-fx-background-color:#EF4444; -fx-text-fill:white;
+                           -fx-background-radius:10; -fx-padding:8 18; -fx-font-weight:bold;"/>
+            <Button text="🔒 Bloquer" onAction="#bloquerCarte"
+                    style="-fx-background-color:#F59E0B; -fx-text-fill:white;
+                           -fx-background-radius:10; -fx-padding:8 18; -fx-font-weight:bold;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="🔄 Actualiser" onAction="#refreshTable"
+                    style="-fx-background-color:#E0E7FF; -fx-text-fill:#2259d6;
+                           -fx-background-radius:10; -fx-padding:8 18;"/>
+        </HBox>
+
+        <TableView fx:id="tableCartes" VBox.vgrow="ALWAYS"
+                   style="-fx-background-radius:14; -fx-background-color:white;
+                          -fx-effect:dropshadow(gaussian,rgba(0,0,0,0.06),14,0,0,4);">
+            <columns>
+                <TableColumn fx:id="colId"      text="ID"      prefWidth="60"/>
+                <TableColumn fx:id="colNom"     text="Client"  prefWidth="160"/>
+                <TableColumn fx:id="colType"    text="Type"    prefWidth="120"/>
+                <TableColumn fx:id="colAdresse" text="Adresse" prefWidth="200"/>
+                <TableColumn fx:id="colStatus"  text="Statut"  prefWidth="130"/>
+            </columns>
+            <placeholder>
+                <Label text="Aucune carte à afficher."
+                       style="-fx-text-fill:#94A3B8;"/>
+            </placeholder>
+        </TableView>
+
+    </VBox>
+
+</VBox>

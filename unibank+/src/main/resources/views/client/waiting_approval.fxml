@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" 
+            fx:controller="controllers.client.WaitingApprovalController" 
+            prefHeight="750.0" prefWidth="1100.0" 
+            style="-fx-background-color: #f8fafc;"
+            stylesheets="@../../styles/main.css">
+    
+    
+    <left>
+        <VBox prefWidth="450" alignment="CENTER" spacing="40"
+              style="-fx-background-color: linear-gradient(to bottom, #2259d6, #2c83fe); -fx-padding: 60;">
+            
+            
+            <StackPane>
+                <Circle radius="100" style="-fx-fill: rgba(255,255,255,0.1);"/>
+                <Circle radius="75" style="-fx-fill: rgba(255,255,255,0.15);"/>
+                <Circle radius="50" style="-fx-fill: rgba(255,255,255,0.2);"/>
+                <VBox alignment="CENTER" spacing="5">
+                    <Label text="⏳" style="-fx-font-size: 45px;"/>
+                </VBox>
+            </StackPane>
+            
+            <VBox alignment="CENTER" spacing="15">
+                <Label text="En cours de traitement" 
+                       style="-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+                <Label text="Votre demande est entre de bonnes mains"
+                       style="-fx-font-size: 15px; -fx-text-fill: rgba(255,255,255,0.85); -fx-wrap-text: true; -fx-text-alignment: center;"
+                       wrapText="true" maxWidth="320"/>
+            </VBox>
+            
+            
+            <VBox spacing="0" alignment="CENTER_LEFT" style="-fx-padding: 0 30;">
+                
+                <HBox spacing="15" alignment="CENTER_LEFT">
+                    <StackPane>
+                        <Circle radius="16" style="-fx-fill: white;"/>
+                        <Label text="✓" style="-fx-font-size: 14px; -fx-text-fill: #2259d6; -fx-font-weight: bold;"/>
+                    </StackPane>
+                    <Label text="Inscription complétée" style="-fx-font-size: 14px; -fx-text-fill: white; -fx-font-weight: bold;"/>
+                </HBox>
+                
+                
+                <HBox>
+                    <Region prefWidth="16"/>
+                    <Rectangle width="2" height="30" style="-fx-fill: rgba(255,255,255,0.5);"/>
+                </HBox>
+                
+                
+                <HBox spacing="15" alignment="CENTER_LEFT">
+                    <StackPane>
+                        <Circle radius="16" style="-fx-fill: white; -fx-stroke: white; -fx-stroke-width: 3;"/>
+                        <Circle radius="6" style="-fx-fill: #2259d6;"/>
+                    </StackPane>
+                    <Label text="Vérification en cours" style="-fx-font-size: 14px; -fx-text-fill: white; -fx-font-weight: bold;"/>
+                </HBox>
+                
+                
+                <HBox>
+                    <Region prefWidth="16"/>
+                    <Rectangle width="2" height="30" style="-fx-fill: rgba(255,255,255,0.3);"/>
+                </HBox>
+                
+                
+                <HBox spacing="15" alignment="CENTER_LEFT">
+                    <Circle radius="16" style="-fx-fill: transparent; -fx-stroke: rgba(255,255,255,0.5); -fx-stroke-width: 2;"/>
+                    <Label text="Activation du compte" style="-fx-font-size: 14px; -fx-text-fill: rgba(255,255,255,0.6);"/>
+                </HBox>
+            </VBox>
+        </VBox>
+    </left>
+    
+    
+    <center>
+        <VBox alignment="CENTER" spacing="0" style="-fx-background-color: #f8fafc;">
+            
+            
+            <HBox alignment="CENTER_RIGHT" style="-fx-padding: 25 40; -fx-background-color: white; -fx-border-color: #e2e8f0; -fx-border-width: 0 0 1 0;">
+                <Button text="Se déconnecter" onAction="#handleLogout" 
+                        style="-fx-background-color: #fef2f2; -fx-text-fill: #dc2626; -fx-font-size: 13px; -fx-padding: 10 20; -fx-background-radius: 8; -fx-cursor: hand; -fx-font-weight: 500;"/>
+            </HBox>
+            
+            
+            <VBox alignment="CENTER" spacing="35" VBox.vgrow="ALWAYS" style="-fx-padding: 40;">
+                
+                
+                <VBox alignment="CENTER" spacing="8">
+                    <Label text="Bonjour," style="-fx-font-size: 16px; -fx-text-fill: #64748b;"/>
+                    <Label fx:id="userNameLabel" text="Utilisateur" 
+                           style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #1e293b;"/>
+                </VBox>
+                
+                
+                <VBox alignment="CENTER" spacing="20" maxWidth="420"
+                      style="-fx-background-color: white; -fx-padding: 35; -fx-background-radius: 20; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 20, 0, 0, 5);">
+                    
+                    
+                    <HBox alignment="CENTER" spacing="10" 
+                          style="-fx-background-color: #fef3c7; -fx-padding: 10 20; -fx-background-radius: 20;">
+                        <Circle radius="5" style="-fx-fill: #f59e0b;"/>
+                        <Label text="En attente de validation" 
+                               style="-fx-font-size: 13px; -fx-text-fill: #92400e; -fx-font-weight: 600;"/>
+                    </HBox>
+                    
+                    <VBox alignment="CENTER" spacing="6">
+                        <Label text="Demande reçue avec succès" 
+                               style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #1e293b;"/>
+                        <Label text="Notre équipe examine votre dossier" 
+                               style="-fx-font-size: 14px; -fx-text-fill: #94a3b8;"/>
+                    </VBox>
+                    
+                    
+                    <Rectangle width="60" height="3" style="-fx-fill: #e2e8f0; -fx-arc-width: 3; -fx-arc-height: 3;"/>
+                    
+                    
+                    <HBox alignment="CENTER" spacing="10">
+                        <Label text="✉️" style="-fx-font-size: 14px;"/>
+                        <Label fx:id="userEmailLabel" text="email@example.com" 
+                               style="-fx-font-size: 14px; -fx-text-fill: #64748b;"/>
+                    </HBox>
+                </VBox>
+                
+                
+                <VBox fx:id="accountCard" alignment="CENTER" spacing="12" maxWidth="380"
+                      style="-fx-background-color: white; -fx-padding: 25; -fx-background-radius: 16; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 15, 0, 0, 3);">
+                    
+                    <HBox spacing="15" alignment="CENTER_LEFT">
+                        
+                        <VBox fx:id="accountIconBox" alignment="CENTER" prefWidth="55" prefHeight="55" 
+                              style="-fx-background-color: #d1cbf9; -fx-background-radius: 50;">
+                            <Label fx:id="accountIcon" text="💳" style="-fx-font-size: 24px;"/>
+                        </VBox>
+                        
+                        <VBox spacing="4" HBox.hgrow="ALWAYS">
+                            <Label fx:id="selectedOfferLabel" text="Compte Courant" 
+                                   style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #1e293b;"/>
+                            <Label fx:id="accountDescription" text="Pour vos opérations quotidiennes" 
+                                   style="-fx-font-size: 12px; -fx-text-fill: #94a3b8;"/>
+                        </VBox>
+                        
+                        
+                        <StackPane prefWidth="32" prefHeight="32">
+                            <Circle radius="16" style="-fx-fill: #dcfce7;"/>
+                            <Label text="✓" style="-fx-font-size: 14px; -fx-text-fill: #16a34a; -fx-font-weight: bold;"/>
+                        </StackPane>
+                    </HBox>
+                    
+                    
+                    <HBox spacing="20" alignment="CENTER" style="-fx-padding: 10 0 0 0;">
+                        <HBox spacing="5" alignment="CENTER">
+                            <Label text="✓" style="-fx-font-size: 11px; -fx-text-fill: #16a34a; -fx-font-weight: bold;"/>
+                            <Label fx:id="feature1" text="Carte gratuite" style="-fx-font-size: 11px; -fx-text-fill: #64748b;"/>
+                        </HBox>
+                        <HBox spacing="5" alignment="CENTER">
+                            <Label text="✓" style="-fx-font-size: 11px; -fx-text-fill: #16a34a; -fx-font-weight: bold;"/>
+                            <Label fx:id="feature2" text="Virements illimités" style="-fx-font-size: 11px; -fx-text-fill: #64748b;"/>
+                        </HBox>
+                        <HBox spacing="5" alignment="CENTER">
+                            <Label text="✓" style="-fx-font-size: 11px; -fx-text-fill: #16a34a; -fx-font-weight: bold;"/>
+                            <Label fx:id="feature3" text="App mobile" style="-fx-font-size: 11px; -fx-text-fill: #64748b;"/>
+                        </HBox>
+                    </HBox>
+                </VBox>
+                
+                
+                <HBox alignment="CENTER" spacing="12" 
+                      style="-fx-background-color: #eaebfe; -fx-padding: 15 25; -fx-background-radius: 12;">
+                    <Label text="🕐" style="-fx-font-size: 18px;"/>
+                    <VBox spacing="2">
+                        <Label text="Délai de traitement estimé" 
+                               style="-fx-font-size: 12px; -fx-text-fill: #64748b;"/>
+                        <Label text="24 à 48 heures" 
+                               style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #2259d6;"/>
+                    </VBox>
+                </HBox>
+                
+                
+                <Button text="Actualiser le statut" onAction="#checkStatus" prefHeight="48" prefWidth="220"
+                        style="-fx-background-color: linear-gradient(to right, #2259d6, #2c83fe); -fx-text-fill: white; -fx-background-radius: 12; -fx-font-size: 14px; -fx-font-weight: 600; -fx-cursor: hand;"/>
+                
+            </VBox>
+            
+            
+            <HBox alignment="CENTER" style="-fx-padding: 25; -fx-background-color: white; -fx-border-color: #e2e8f0; -fx-border-width: 1 0 0 0;">
+                <Label text="Besoin d'aide ? Contactez-nous à support@unibank.tn" 
+                       style="-fx-font-size: 13px; -fx-text-fill: #94a3b8;"/>
+            </HBox>
+        </VBox>
+    </center>
+</BorderPane>

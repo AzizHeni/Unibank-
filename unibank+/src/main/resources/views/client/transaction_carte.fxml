@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefHeight="650" prefWidth="1050"
+            style="-fx-background-color:#F5F7FA;"
+            xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controllers.client.TransactionCarteController">
+
+    <!-- TOP -->
+    <top>
+        <HBox alignment="CENTER_LEFT" prefHeight="65" spacing="15"
+              style="-fx-background-color:white; -fx-padding:0 30;
+                     -fx-effect:dropshadow(gaussian,rgba(0,0,0,0.08),10,0,0,2);">
+            <Label text="💳 Transactions Carte"
+                   style="-fx-font-size:22px; -fx-font-weight:bold; -fx-text-fill:#1e293b;"/>
+        </HBox>
+    </top>
+
+    <!-- CENTER -->
+    <center>
+        <VBox spacing="20" style="-fx-padding:20;">
+
+            <SplitPane dividerPositions="0.55">
+
+                <!-- ═══ LEFT : HISTORY ═══ -->
+                <VBox spacing="10"
+                      style="-fx-background-color:#FFFFFF; -fx-padding:15; -fx-background-radius:15;">
+                    <Label text="Historique des Transactions"
+                           style="-fx-font-size:16px; -fx-font-weight:bold; -fx-text-fill:#1e293b;"/>
+
+                    <TableView fx:id="transactionTable" prefHeight="450" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="colType"        text="Type"        prefWidth="100"/>
+                            <TableColumn fx:id="colDescription" text="Description" prefWidth="180"/>
+                            <TableColumn fx:id="colMontant"     text="Montant"     prefWidth="100"/>
+                            <TableColumn fx:id="colStatut"      text="Statut"      prefWidth="100"/>
+                            <TableColumn fx:id="colDate"        text="Date"        prefWidth="175"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+
+                <!-- ═══ RIGHT : DETAILS + NEW TRANSACTION ═══ -->
+                <VBox spacing="18"
+                      style="-fx-background-color:#FFFFFF; -fx-padding:15; -fx-background-radius:15;">
+
+                    <Label text="Détails"
+                           style="-fx-font-size:16px; -fx-font-weight:bold; -fx-text-fill:#1e293b;"/>
+                    <TextArea fx:id="detailsArea" editable="false"
+                              prefHeight="130" wrapText="true"/>
+
+                    <Separator/>
+
+                    <Label text="Nouvelle Transaction"
+                           style="-fx-font-size:16px; -fx-font-weight:bold; -fx-text-fill:#1e293b;"/>
+
+                    <GridPane hgap="12" vgap="12">
+
+                        <Label text="Carte :" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                        <ComboBox fx:id="cardCombo" prefWidth="240"
+                                  GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                        <Label text="Type :" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                        <ComboBox fx:id="typeCombo" prefWidth="240"
+                                  GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                        <Label text="Description :" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                        <TextField fx:id="descriptionField" prefWidth="240"
+                                   GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                        <Label text="Montant :" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                        <TextField fx:id="amountField" prefWidth="240"
+                                   GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                    </GridPane>
+
+                    <HBox alignment="CENTER_RIGHT">
+                        <Button text="✅ Valider la Transaction"
+                                onAction="#handleAddTransaction"
+                                style="-fx-background-color:#2563EB; -fx-text-fill:white;
+                                       -fx-font-weight:bold; -fx-background-radius:8; -fx-padding:10 20;"/>
+                    </HBox>
+
+                </VBox>
+            </SplitPane>
+
+        </VBox>
+    </center>
+
+</BorderPane>

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controllers.client.FaceIDController"
+            prefWidth="620" prefHeight="540"
+            style="-fx-background-color:#0F172A;">
+
+    <!-- HEADER -->
+    <top>
+        <VBox alignment="CENTER" spacing="6"
+              style="-fx-padding:22;
+                     -fx-background-color:rgba(255,255,255,0.05);
+                     -fx-border-color:rgba(255,255,255,0.1); -fx-border-width:0 0 1 0;">
+            <Label text="🔐 Vérification Face ID"
+                   style="-fx-text-fill:white; -fx-font-size:22px; -fx-font-weight:bold;"/>
+            <Label text="Positionnez votre visage dans le cadre"
+                   style="-fx-text-fill:rgba(255,255,255,0.6); -fx-font-size:12px;"/>
+        </VBox>
+    </top>
+
+    <!-- BODY -->
+    <center>
+        <VBox spacing="20" alignment="CENTER"
+              style="-fx-padding:30;">
+
+            <!-- Camera preview -->
+            <StackPane prefWidth="380" prefHeight="285"
+                       style="-fx-background-color:black;
+                              -fx-background-radius:16;
+                              -fx-effect:dropshadow(gaussian,rgba(34,89,214,0.5),30,0,0,0);
+                              -fx-border-color:#2259d6; -fx-border-width:2; -fx-border-radius:16;">
+                <ImageView fx:id="cameraView" fitWidth="380" fitHeight="285" preserveRatio="true"/>
+                <Label text="En attente de la caméra…"
+                       style="-fx-text-fill:rgba(255,255,255,0.5); -fx-font-size:14px;"/>
+            </StackPane>
+
+            <!-- Result label -->
+            <Label fx:id="resultLabel" text=""
+                   wrapText="true"
+                   alignment="CENTER"
+                   style="-fx-text-fill:white; -fx-font-size:14px; -fx-font-weight:bold;"/>
+
+            <!-- Capture button -->
+            <Button text="📸 Scanner le visage" onAction="#handleCapture"
+                    prefWidth="240" prefHeight="46"
+                    style="-fx-background-color:linear-gradient(to right, #2259d6, #2c83fe);
+                           -fx-text-fill:white; -fx-font-weight:bold; -fx-font-size:14px;
+                           -fx-background-radius:25;
+                           -fx-effect:dropshadow(gaussian,rgba(34,89,214,0.4),15,0,0,4);"/>
+
+            <!-- Cancel -->
+            <Button text="Annuler" onAction="#handleCancel"
+                    style="-fx-background-color:transparent;
+                           -fx-text-fill:rgba(255,255,255,0.5);
+                           -fx-font-size:12px;
+                           -fx-cursor:hand;"/>
+
+        </VBox>
+    </center>
+
+</BorderPane>

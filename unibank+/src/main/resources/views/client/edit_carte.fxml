@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controllers.client.EditCarteController"
+            prefWidth="480" prefHeight="460"
+            style="-fx-background-color:#F5F7FA;">
+
+    <!-- HEADER -->
+    <top>
+        <VBox alignment="CENTER" spacing="8"
+              style="-fx-padding:25;
+                     -fx-background-color: linear-gradient(to right, #2259d6, #2c83fe);">
+            <Label text="✏ Modifier Carte"
+                   style="-fx-text-fill:white; -fx-font-size:20px; -fx-font-weight:bold;"/>
+        </VBox>
+    </top>
+
+    <!-- FORM -->
+    <center>
+        <StackPane>
+            <VBox spacing="18" alignment="CENTER" maxWidth="340"
+                  style="-fx-background-color:white; -fx-padding:35;
+                         -fx-background-radius:20;
+                         -fx-effect:dropshadow(gaussian,rgba(0,0,0,0.08),20,0,0,8);">
+
+                <Label text="Mettre à jour les informations"
+                       style="-fx-font-size:15px; -fx-font-weight:bold; -fx-text-fill:#0F2A44;"/>
+
+                <!-- Type de carte -->
+                <ComboBox fx:id="typeCarteBox" promptText="Type de carte"
+                          maxWidth="280"
+                          style="-fx-background-radius:10; -fx-background-color:#F1F5F9;"/>
+
+                <!-- Adresse -->
+                <TextField fx:id="adresseField" promptText="Nouvelle adresse"
+                           maxWidth="280"
+                           style="-fx-background-radius:10; -fx-background-color:#F1F5F9;"/>
+
+                <!-- Save -->
+                <Button text="💾 Enregistrer" onAction="#save"
+                        maxWidth="280"
+                        style="-fx-background-color:linear-gradient(to right, #2259d6, #2c83fe);
+                               -fx-text-fill:white; -fx-font-weight:bold;
+                               -fx-background-radius:25; -fx-padding:12 40;"/>
+
+            </VBox>
+        </StackPane>
+    </center>
+
+</BorderPane>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="controllers.client.ClientCarteController"
+      style="-fx-background-color: #F5F7FA;">
+
+    <!-- ═══════ TOOLBAR ═══════ -->
+    <HBox alignment="CENTER_LEFT" spacing="15"
+          style="-fx-padding: 18 25;
+                 -fx-background-color: white;
+                 -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 8, 0, 0, 2);">
+
+        <Label text="💳 Gestion des Cartes"
+               style="-fx-font-size:22px; -fx-font-weight:bold; -fx-text-fill:#1e293b;"/>
+
+        <Region HBox.hgrow="ALWAYS"/>
+
+        <Button text="📋 Transactions" onAction="#openTransactions"
+                style="-fx-background-color:#2259d6; -fx-text-fill:white;
+                       -fx-font-weight:bold; -fx-background-radius:8; -fx-padding:8 16;"/>
+
+        <Button text="🌍 Forex" onAction="#openForex"
+                style="-fx-background-color:#7c3aed; -fx-text-fill:white;
+                       -fx-font-weight:bold; -fx-background-radius:8; -fx-padding:8 16;"/>
+
+        <Button text="📄 Export PDF" onAction="#exportTransactionsPDF"
+                style="-fx-background-color:#0f766e; -fx-text-fill:white;
+                       -fx-font-weight:bold; -fx-background-radius:8; -fx-padding:8 16;"/>
+        <Button text="🔐 Enregistrer Face ID" onAction="#openFaceRegistration"
+                style="-fx-background-color:#1e293b; -fx-text-fill:white;
+                       -fx-font-weight:bold; -fx-background-radius:8; -fx-padding:8 16;"/>
+        <Button text="➕ Nouvelle Carte" onAction="#openAddForm"
+                style="-fx-background-color:#16a34a; -fx-text-fill:white;
+                       -fx-font-weight:bold; -fx-background-radius:8; -fx-padding:8 18;"/>
+    </HBox>
+
+    <!-- ═══════ CONTENT ═══════ -->
+    <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS"
+                style="-fx-background-color:transparent; -fx-background:transparent;">
+        <VBox fx:id="cardsContainer" spacing="20"
+              style="-fx-padding: 25; -fx-background-color: #F5F7FA;"
+              fillWidth="true"/>
+    </ScrollPane>
+
+</VBox>

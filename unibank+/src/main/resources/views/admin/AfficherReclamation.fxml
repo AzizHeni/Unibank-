@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.chart.PieChart?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.SplitPane?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="controllers.admin.AfficherReclamationController"
+      spacing="20" style="-fx-padding: 25; -fx-font-family: 'Segoe UI', 'System', sans-serif; -fx-background-color: #f1f5f9;">
+
+    <!-- Header avec recherche et tri (fonctionnalités conservées) -->
+    <HBox alignment="CENTER_LEFT" spacing="15">
+        <VBox spacing="5">
+            <Label style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #0f172a;" text="Gestion des réclamations" />
+            <Label style="-fx-font-size: 14px; -fx-text-fill: #64748b;" text="Consultez et gérez toutes les réclamations clients" />
+        </VBox>
+
+        <Region HBox.hgrow="ALWAYS" />
+
+        <TextField fx:id="txtRecherche" onKeyReleased="#rechercherReclamation" prefWidth="280"
+                   promptText="🔍 Rechercher une réclamation..."
+                   style="-fx-background-color: white; -fx-background-radius: 25; -fx-padding: 10 20; -fx-border-color: #e2e8f0; -fx-border-radius: 25;" />
+
+        <ComboBox fx:id="comboTri" prefWidth="200" promptText="📊 Trier par"
+                  style="-fx-background-color: white; -fx-background-radius: 25; -fx-padding: 5 15; -fx-border-color: #e2e8f0; -fx-border-radius: 25;" />
+    </HBox>
+
+    <!-- Statistiques KPI modernes (fonctionnalités conservées avec IDs uniques) -->
+    <HBox spacing="15">
+        <VBox alignment="CENTER" spacing="5" style="-fx-background-color: #eef2ff; -fx-background-radius: 15; -fx-padding: 20; -fx-min-width: 150; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.04), 8, 0, 0, 2);">
+            <Label fx:id="lblTotalReclamations" style="-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: #2259d6;" text="0" />
+            <Label style="-fx-font-size: 14px; -fx-text-fill: #64748b;" text="Total" />
+        </VBox>
+
+        <VBox alignment="CENTER" spacing="5" style="-fx-background-color: #fee2e2; -fx-background-radius: 15; -fx-padding: 20; -fx-min-width: 150; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.04), 8, 0, 0, 2);">
+            <Label fx:id="lblPrioritaire" style="-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: #dc2626;" text="0" />
+            <Label style="-fx-font-size: 14px; -fx-text-fill: #64748b;" text="Prioritaires" />
+        </VBox>
+
+        <VBox alignment="CENTER" spacing="5" style="-fx-background-color: #fef3c7; -fx-background-radius: 15; -fx-padding: 20; -fx-min-width: 150; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.04), 8, 0, 0, 2);">
+            <Label fx:id="lblEnAttente" style="-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: #f59e0b;" text="0" />
+            <Label style="-fx-font-size: 14px; -fx-text-fill: #64748b;" text="En attente" />
+        </VBox>
+
+        <VBox alignment="CENTER" spacing="5" style="-fx-background-color: #d1fae5; -fx-background-radius: 15; -fx-padding: 20; -fx-min-width: 150; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.04), 8, 0, 0, 2);">
+            <Label fx:id="lblNormal" style="-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: #10b981;" text="0" />
+            <Label style="-fx-font-size: 14px; -fx-text-fill: #64748b;" text="Normales" />
+        </VBox>
+
+        <VBox alignment="CENTER" spacing="5" style="-fx-background-color: #e2e8f0; -fx-background-radius: 15; -fx-padding: 20; -fx-min-width: 150; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.04), 8, 0, 0, 2);">
+            <Label fx:id="lblFermee" style="-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: #64748b;" text="0" />
+            <Label style="-fx-font-size: 14px; -fx-text-fill: #64748b;" text="Fermées" />
+        </VBox>
+    </HBox>
+
+    <!-- SplitPane avec réclamations et réponses (fonctionnalités conservées) -->
+    <SplitPane dividerPositions="0.45" style="-fx-background-color: transparent; -fx-box-border: transparent;" VBox.vgrow="ALWAYS">
+
+        <!-- LISTE RÉCLAMATIONS MODERNE -->
+        <ScrollPane fitToWidth="true" prefHeight="403.0" prefWidth="582.0" style="-fx-background-color: transparent; -fx-border-width: 0;">
+            <VBox fx:id="vboxReclamations" spacing="15" style="-fx-padding: 10;" />
+        </ScrollPane>
+
+        <!-- PARTIE DROITE MODERNE -->
+        <VBox spacing="15" style="-fx-background-color: white; -fx-background-radius: 20; -fx-padding: 25; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.05), 10, 0, 0, 5);" VBox.vgrow="ALWAYS">
+
+            <Label style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #0f172a;" text="📋 Détails de la Réclamation" />
+
+            <TextArea fx:id="descriptionTA" editable="false" prefHeight="120"
+                      style="-fx-background-color: #f8fafc; -fx-background-radius: 10; -fx-padding: 12; -fx-border-color: #e2e8f0; -fx-border-radius: 10;"
+                      wrapText="true" />
+
+            <Label style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #0f172a;" text="💬 Réponses" />
+
+            <!-- SCROLLPANE RÉPONSES -->
+            <ScrollPane fitToWidth="true" style="-fx-background-color: #f8fafc; -fx-background-radius: 10; -fx-border-color: #e2e8f0; -fx-border-radius: 10;" VBox.vgrow="ALWAYS">
+                <VBox fx:id="vboxReponses" spacing="15" style="-fx-padding: 15;" />
+            </ScrollPane>
+
+            <Label style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #0f172a;" text="✏️ Ajouter une réponse" />
+
+            <TextArea fx:id="reponseTA" prefHeight="100" promptText="Saisissez votre réponse ici..."
+                      style="-fx-background-color: #f8fafc; -fx-background-radius: 10; -fx-padding: 12; -fx-border-color: #e2e8f0; -fx-border-radius: 10;"
+                      wrapText="true" />
+
+            <HBox alignment="CENTER_RIGHT" spacing="15">
+                <Button fx:id="btnRepondre" onAction="#ajouterReponse"
+                        style="-fx-background-color: #2259d6; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 14px; -fx-padding: 10 25; -fx-background-radius: 30; -fx-cursor: hand;">
+                    <graphic>
+                        <HBox alignment="CENTER" spacing="8">
+                            <Label style="-fx-text-fill: white;" text="💬" />
+                            <Label style="-fx-text-fill: white;" text="Répondre" />
+                        </HBox>
+                    </graphic>
+                </Button>
+
+                <Button fx:id="btnFermer" onAction="#fermerReclamation"
+                        style="-fx-background-color: #ef4444; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 14px; -fx-padding: 10 25; -fx-background-radius: 30; -fx-cursor: hand;">
+                    <graphic>
+                        <HBox alignment="CENTER" spacing="8">
+                            <Label style="-fx-text-fill: white;" text="🔒" />
+                            <Label style="-fx-text-fill: white;" text="Fermer" />
+                        </HBox>
+                    </graphic>
+                </Button>
+            </HBox>
+        </VBox>
+    </SplitPane>
+
+    <!-- ================== SECTION STATISTIQUES MODERNE ================== -->
+    <VBox spacing="20" style="-fx-background-color: white; -fx-background-radius: 20; -fx-padding: 25; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.05), 15, 0, 0, 5);">
+
+        <!-- En-tête des statistiques -->
+        <HBox alignment="CENTER_LEFT" spacing="15">
+            <Label style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #0f172a;" text="📊 Statistiques avancées" />
+            <Region HBox.hgrow="ALWAYS" />
+            <ComboBox fx:id="comboTypeGraphique" prefWidth="200" promptText="Type de graphique"
+                      style="-fx-background-color: #f8fafc; -fx-background-radius: 25; -fx-padding: 5 15; -fx-border-color: #e2e8f0; -fx-border-radius: 25;" />
+            <Button fx:id="btnActualiserStats" onAction="#actualiserStatistiques"
+                    style="-fx-background-color: #2259d6; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 30; -fx-padding: 8 20;">
+                <graphic>
+                    <HBox alignment="CENTER" spacing="8">
+                        <Label style="-fx-text-fill: white;" text="🔄" />
+                        <Label style="-fx-text-fill: white;" text="Actualiser" />
+                    </HBox>
+                </graphic>
+            </Button>
+        </HBox>
+
+        <!-- TabPane pour les graphiques (fonctionnalités conservées) -->
+        <TabPane fx:id="tabPaneStats" style="-fx-background-color: transparent; -fx-tab-min-width: 120;" tabClosingPolicy="UNAVAILABLE">
+
+            <Tab text="📊 Par statut">
+                <VBox spacing="10" style="-fx-padding: 20;">
+                    <BarChart fx:id="barChart" animated="false" prefHeight="300"
+                              style="-fx-background-color: #f8fafc; -fx-background-radius: 10; -fx-padding: 10;">
+                        <xAxis>
+                            <CategoryAxis label="Statut" side="BOTTOM" />
+                        </xAxis>
+                        <yAxis>
+                            <NumberAxis label="Nombre" side="LEFT" />
+                        </yAxis>
+                    </BarChart>
+                </VBox>
+            </Tab>
+
+            <Tab text="😊 Par sentiment">
+                <VBox alignment="CENTER" spacing="10" style="-fx-padding: 20;">
+                    <PieChart fx:id="pieChart" animated="false" prefHeight="250" prefWidth="500"
+                              style="-fx-background-color: #f8fafc; -fx-background-radius: 10; -fx-padding: 10;" />
+                </VBox>
+            </Tab>
+
+            <Tab text="📈 Évolution">
+                <VBox alignment="CENTER" spacing="10" style="-fx-padding: 20;">
+                    <Label style="-fx-text-fill: #64748b;" text="Graphique d'évolution (à implémenter)" />
+                </VBox>
+            </Tab>
+
+            <Tab text="📝 Résumé">
+                <VBox spacing="10" style="-fx-padding: 20;">
+                    <TextArea fx:id="textStats" editable="false" prefHeight="300"
+                              style="-fx-background-color: #f8fafc; -fx-background-radius: 10; -fx-padding: 15; -fx-font-family: 'Segoe UI'; -fx-font-size: 14px;"
+                              wrapText="true" />
+                </VBox>
+            </Tab>
+        </TabPane>
+
+        <!-- Barre de statut -->
+        <HBox alignment="CENTER_RIGHT">
+            <Label fx:id="lblLastUpdate" style="-fx-text-fill: #94a3b8; -fx-font-size: 12px;" text="Dernière mise à jour: -" />
+        </HBox>
+    </VBox>
+</VBox>

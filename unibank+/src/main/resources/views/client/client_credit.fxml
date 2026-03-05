@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="controllers.client.ClientCreditController">
+    <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS"
+                style="-fx-background-color: transparent; -fx-background: transparent; -fx-border-color: transparent;">
+        <VBox spacing="25" style="-fx-padding: 0;">
+
+            <VBox alignment="CENTER_LEFT" spacing="8"
+                  style="-fx-background-color: linear-gradient(to right, #2259d6, #2c83fe); -fx-padding: 40 50;">
+                <Label text="Simulation et Demande de Credit"
+                       style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+                <Label text="Simulez votre credit et soumettez votre demande en ligne"
+                       style="-fx-font-size: 15px; -fx-text-fill: rgba(255,255,255,0.85);"/>
+            </VBox>
+
+            <VBox spacing="25" style="-fx-padding: 30 50;">
+
+                <VBox spacing="20"
+                      style="-fx-background-color: white; -fx-padding: 30; -fx-background-radius: 16; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 10, 0, 0, 3);">
+                    <HBox spacing="12" alignment="CENTER_LEFT">
+                        <Label text="🧮" style="-fx-font-size: 22px;"/>
+                        <Label text="Simulateur de Credit"
+                               style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #1e293b;"/>
+                    </HBox>
+
+                    <HBox spacing="30">
+                        <VBox spacing="18" HBox.hgrow="ALWAYS">
+                            <VBox spacing="6">
+                                <Label text="Montant du credit (DT)" style="-fx-font-size: 13px; -fx-font-weight: 600; -fx-text-fill: #475569;"/>
+                                <Slider fx:id="montantSlider" min="1000" max="500000" value="50000"
+                                        blockIncrement="1000" majorTickUnit="100000" showTickLabels="true"
+                                        style="-fx-control-inner-background: #dbeafe;"/>
+                                <Label fx:id="montantDisplayLabel" text="50 000 DT"
+                                       style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #2259d6;"/>
+                            </VBox>
+
+                            <VBox spacing="6">
+                                <Label text="Duree (annees)" style="-fx-font-size: 13px; -fx-font-weight: 600; -fx-text-fill: #475569;"/>
+                                <Slider fx:id="dureeSlider" min="1" max="25" value="5"
+                                        blockIncrement="1" majorTickUnit="5" minorTickCount="4"
+                                        showTickLabels="true" snapToTicks="true"
+                                        style="-fx-control-inner-background: #dbeafe;"/>
+                                <Label fx:id="dureeDisplayLabel" text="5 ans (60 mois)"
+                                       style="-fx-font-size: 16px; -fx-font-weight: 600; -fx-text-fill: #1e293b;"/>
+                            </VBox>
+
+                            <VBox spacing="6">
+                                <Label text="Taux d'interet annuel" style="-fx-font-size: 13px; -fx-font-weight: 600; -fx-text-fill: #475569;"/>
+                                <Label fx:id="tauxDisplayLabel" text="7.50 %"
+                                       style="-fx-font-size: 16px; -fx-font-weight: 600; -fx-text-fill: #1e293b; -fx-background-color: #f1f5f9; -fx-padding: 10 15; -fx-background-radius: 8;"/>
+                            </VBox>
+                        </VBox>
+
+                        <VBox spacing="15" prefWidth="280"
+                              style="-fx-background-color: #f8fafc; -fx-padding: 25; -fx-background-radius: 12; -fx-border-color: #e2e8f0; -fx-border-radius: 12;">
+                            <Label text="Resultat de la simulation"
+                                   style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #1e293b;"/>
+
+                            <VBox spacing="4" style="-fx-background-color: white; -fx-padding: 15; -fx-background-radius: 10;">
+                                <Label text="Mensualite" style="-fx-font-size: 12px; -fx-text-fill: #64748b;"/>
+                                <Label fx:id="mensualiteLabel" text="0.00 DT"
+                                       style="-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #2259d6;"/>
+                            </VBox>
+
+                            <HBox spacing="12">
+                                <VBox spacing="4" HBox.hgrow="ALWAYS"
+                                      style="-fx-background-color: white; -fx-padding: 12; -fx-background-radius: 10;">
+                                    <Label text="Montant total" style="-fx-font-size: 11px; -fx-text-fill: #64748b;"/>
+                                    <Label fx:id="montantTotalLabel" text="0.00 DT"
+                                           style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #1e293b;"/>
+                                </VBox>
+                                <VBox spacing="4" HBox.hgrow="ALWAYS"
+                                      style="-fx-background-color: white; -fx-padding: 12; -fx-background-radius: 10;">
+                                    <Label text="Cout du credit" style="-fx-font-size: 11px; -fx-text-fill: #64748b;"/>
+                                    <Label fx:id="coutCreditLabel" text="0.00 DT"
+                                           style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #dc2626;"/>
+                                </VBox>
+                            </HBox>
+                        </VBox>
+                    </HBox>
+                </VBox>
+
+                <VBox spacing="20"
+                      style="-fx-background-color: white; -fx-padding: 30; -fx-background-radius: 16; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 10, 0, 0, 3);">
+                    <HBox spacing="12" alignment="CENTER_LEFT">
+                        <Label text="📝" style="-fx-font-size: 22px;"/>
+                        <Label text="Demander un Credit"
+                               style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #1e293b;"/>
+                    </HBox>
+
+                    <HBox spacing="20">
+                        <VBox spacing="6" HBox.hgrow="ALWAYS">
+                            <Label text="Salaire mensuel (DT) *" style="-fx-font-size: 13px; -fx-font-weight: 600; -fx-text-fill: #475569;"/>
+                            <TextField fx:id="salaireField" promptText="Ex: 2500.00"
+                                       style="-fx-background-color: #f8fafc; -fx-border-color: #e2e8f0; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 12; -fx-font-size: 13px;"/>
+                            <Label fx:id="salaireErrorLabel" text="" style="-fx-text-fill: #dc2626; -fx-font-size: 11px;" visible="false" managed="false"/>
+                        </VBox>
+                    </HBox>
+
+                    <VBox spacing="6">
+                        <Label text="Motif de la demande *" style="-fx-font-size: 13px; -fx-font-weight: 600; -fx-text-fill: #475569;"/>
+                        <TextArea fx:id="motifDemandeArea" promptText="Decrivez le motif de votre demande de credit - minimum 10 caracteres (achat immobilier, vehicule, travaux, etc.)"
+                                  prefRowCount="3" wrapText="true"
+                                  style="-fx-background-color: #f8fafc; -fx-border-color: #e2e8f0; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 12; -fx-font-size: 13px;"/>
+                        <Label fx:id="motifErrorLabel" text="" style="-fx-text-fill: #dc2626; -fx-font-size: 11px;" visible="false" managed="false"/>
+                    </VBox>
+
+                    <HBox spacing="15" alignment="CENTER_LEFT">
+                        <Button fx:id="submitCreditBtn" onAction="#handleSubmitCredit"
+                                style="-fx-background-color: linear-gradient(to right, #2259d6, #2c83fe); -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: 600; -fx-padding: 14 30; -fx-background-radius: 8; -fx-cursor: hand;">
+                            <graphic>
+                                <HBox spacing="8" alignment="CENTER">
+                                    <Label text="📨" style="-fx-font-size: 14px;"/>
+                                    <Label text="Soumettre la demande" style="-fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: 600;"/>
+                                </HBox>
+                            </graphic>
+                        </Button>
+                        <Label fx:id="creditSubmitMessage" text=""
+                               style="-fx-font-size: 13px;"/>
+                    </HBox>
+                </VBox>
+
+                <VBox spacing="20"
+                      style="-fx-background-color: white; -fx-padding: 30; -fx-background-radius: 16; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 10, 0, 0, 3);">
+                    <HBox spacing="12" alignment="CENTER_LEFT">
+                        <Label text="📋" style="-fx-font-size: 22px;"/>
+                        <Label text="Mes Credits et Contrats"
+                               style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #1e293b;"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Button onAction="#showFinancialNews"
+                                style="-fx-background-color: linear-gradient(to right, #7c3aed, #a855f7); -fx-padding: 8 14; -fx-background-radius: 8; -fx-cursor: hand;">
+                            <graphic>
+                                <HBox spacing="6" alignment="CENTER">
+                                    <Label text="📰" style="-fx-font-size: 12px;"/>
+                                    <Label text="Actualités" style="-fx-text-fill: white; -fx-font-size: 12px; -fx-font-weight: 600;"/>
+                                </HBox>
+                            </graphic>
+                        </Button>
+                        <Button onAction="#handleRefreshCredits"
+                                style="-fx-background-color: #f1f5f9; -fx-padding: 8 14; -fx-background-radius: 8; -fx-cursor: hand;">
+                            <graphic>
+                                <HBox spacing="6" alignment="CENTER">
+                                    <Label text="🔄" style="-fx-font-size: 12px;"/>
+                                    <Label text="Actualiser" style="-fx-text-fill: #64748b; -fx-font-size: 12px;"/>
+                                </HBox>
+                            </graphic>
+                        </Button>
+                    </HBox>
+
+                    <VBox fx:id="myCreditsContainer" spacing="12">
+                        <VBox alignment="CENTER" spacing="15" style="-fx-padding: 40;">
+                            <Label text="📥" style="-fx-font-size: 45px;"/>
+                            <Label text="Aucune demande de credit" style="-fx-font-size: 15px; -fx-text-fill: #94a3b8;"/>
+                        </VBox>
+                    </VBox>
+                </VBox>
+
+            </VBox>
+        </VBox>
+    </ScrollPane>
+</VBox>

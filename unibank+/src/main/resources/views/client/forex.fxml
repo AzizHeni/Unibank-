@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controllers.client.ForexController"
+            prefWidth="900" prefHeight="560"
+            style="-fx-background-color:#F5F7FA;">
+
+    <!-- HEADER -->
+    <top>
+        <VBox alignment="CENTER" spacing="8"
+              style="-fx-padding:25;
+                     -fx-background-color:linear-gradient(to right, #2259d6, #2c83fe);">
+            <Label text="🌍 Currency Exchange — Forex"
+                   style="-fx-text-fill:white; -fx-font-size:24px; -fx-font-weight:bold;"/>
+            <Label text="Convertissez votre devise en temps réel"
+                   style="-fx-text-fill:rgba(255,255,255,0.85); -fx-font-size:13px;"/>
+        </VBox>
+    </top>
+
+    <!-- BODY -->
+    <center>
+        <StackPane>
+            <VBox spacing="25" alignment="CENTER" maxWidth="460"
+                  style="-fx-background-color:white; -fx-padding:40;
+                         -fx-background-radius:20;
+                         -fx-effect:dropshadow(gaussian,rgba(0,0,0,0.08),25,0,0,8);">
+
+                <Label text="Convertir une devise"
+                       style="-fx-font-size:18px; -fx-font-weight:bold; -fx-text-fill:#0F2A44;"/>
+
+                <GridPane hgap="15" vgap="15">
+
+                    <Label text="Devise de base :"
+                           style="-fx-text-fill:#334155;"
+                           GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                    <ComboBox fx:id="baseCurrencyCombo" prefWidth="220"
+                              style="-fx-background-radius:10; -fx-background-color:#F1F5F9;"
+                              GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                    <Label text="Devise cible :"
+                           style="-fx-text-fill:#334155;"
+                           GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                    <ComboBox fx:id="targetCurrencyCombo" prefWidth="220"
+                              style="-fx-background-radius:10; -fx-background-color:#F1F5F9;"
+                              GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                    <Label text="Montant :"
+                           style="-fx-text-fill:#334155;"
+                           GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                    <TextField fx:id="amountField" promptText="Entrer le montant" prefWidth="220"
+                               style="-fx-background-radius:10; -fx-background-color:#F1F5F9;"
+                               GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                </GridPane>
+
+                <Button text="💱 Convertir" onAction="#handleConvert"
+                        style="-fx-background-color:linear-gradient(to right, #2259d6, #2c83fe);
+                               -fx-text-fill:white; -fx-font-weight:bold;
+                               -fx-background-radius:25; -fx-padding:12 40;"/>
+
+                <Label fx:id="resultLabel"
+                       text="Le résultat apparaîtra ici"
+                       style="-fx-font-size:18px; -fx-font-weight:bold; -fx-text-fill:#111827;"/>
+
+            </VBox>
+        </StackPane>
+    </center>
+
+</BorderPane>

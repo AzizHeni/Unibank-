@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="controllers.admin.ContratAdminController"
+      spacing="20" style="-fx-padding: 25;">
+    <HBox alignment="CENTER" spacing="15">
+        <VBox HBox.hgrow="ALWAYS">
+            <HBox spacing="8" alignment="CENTER_LEFT">
+                <Label text="📄" style="-fx-font-size: 18px;"/>
+                <Label text="Gestion des Contrats" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #1e293b;"/>
+            </HBox>
+            <Label fx:id="contratsCountLabel" text="0 contrat(s)" style="-fx-font-size: 12px; -fx-text-fill: #94a3b8;"/>
+        </VBox>
+        <Button fx:id="statsBtn" onAction="#showContratsStats"
+                style="-fx-background-color: linear-gradient(to right, #7c3aed, #a855f7); -fx-padding: 10 16; -fx-background-radius: 8; -fx-cursor: hand; -fx-text-fill: white; -fx-font-size: 12px; -fx-font-weight: 600;" text="📊 Stats"/>
+        <Button onAction="#refreshContratsData"
+                style="-fx-background-color: #f1f5f9; -fx-padding: 10; -fx-background-radius: 8; -fx-cursor: hand;">
+            <graphic>
+                <Label text="🔄" style="-fx-font-size: 14px;"/>
+            </graphic>
+        </Button>
+    </HBox>
+
+    <HBox spacing="15">
+        <VBox HBox.hgrow="ALWAYS" spacing="6"
+              style="-fx-background-color: white; -fx-padding: 18; -fx-background-radius: 12; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.04), 8, 0, 0, 2);">
+            <Label text="Total contrats" style="-fx-font-size: 11px; -fx-text-fill: #64748b;"/>
+            <Label fx:id="contratsTotalLabel" text="0" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #1e293b;"/>
+        </VBox>
+        <VBox HBox.hgrow="ALWAYS" spacing="6"
+              style="-fx-background-color: white; -fx-padding: 18; -fx-background-radius: 12; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.04), 8, 0, 0, 2);">
+            <Label text="Contrats actifs" style="-fx-font-size: 11px; -fx-text-fill: #64748b;"/>
+            <Label fx:id="contratsActiveLabel" text="0" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #16a34a;"/>
+        </VBox>
+    </HBox>
+
+    <HBox spacing="12" alignment="CENTER_LEFT" style="-fx-background-color: white; -fx-padding: 12 20; -fx-background-radius: 12; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.04), 8, 0, 0, 2);">
+        <Label text="Statut:" style="-fx-font-size: 12px; -fx-text-fill: #64748b; -fx-font-weight: 500;"/>
+        <ComboBox fx:id="contratStatusFilter" prefWidth="160"
+                  style="-fx-background-color: #f8fafc; -fx-border-color: #e2e8f0; -fx-border-radius: 6; -fx-background-radius: 6; -fx-font-size: 12px;"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <TextField fx:id="contratSearchField" promptText="Rechercher client, email, N contrat..." prefWidth="280"
+                   style="-fx-background-color: #f8fafc; -fx-border-color: #e2e8f0; -fx-border-radius: 20; -fx-background-radius: 20; -fx-padding: 8 16; -fx-font-size: 12px;"/>
+    </HBox>
+
+    <VBox fx:id="contratsCardsContainer" spacing="12" VBox.vgrow="ALWAYS">
+        <Label text="Chargement..." style="-fx-text-fill: #94a3b8;"/>
+    </VBox>
+</VBox>

@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+
+<HBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" 
+      fx:controller="controllers.auth.SignupController" 
+      prefHeight="750.0" prefWidth="1100.0" stylesheets="@../../styles/main.css">
+    
+    
+    <VBox alignment="CENTER" spacing="24" prefWidth="400" 
+          style="-fx-background-color: linear-gradient(to bottom right, #2259d6, #2c83fe); -fx-padding: 50;">
+        
+        
+        <VBox alignment="CENTER" spacing="16" style="-fx-background-color: rgba(255,255,255,0.15); -fx-background-radius: 24; -fx-padding: 30;">
+            <ImageView fitHeight="90" fitWidth="90" preserveRatio="true">
+                <Image url="@../../assets/unibank-plus.png"/>
+            </ImageView>
+            <Label text="UniBank+" style="-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+        </VBox>
+        
+        <Label text="Rejoignez-nous et profitez de nos services bancaires exceptionnels" 
+               style="-fx-font-size: 15px; -fx-text-fill: rgba(255,255,255,0.95); -fx-wrap-text: true; -fx-text-alignment: center;"
+               wrapText="true" maxWidth="300"/>
+        
+        
+        <VBox spacing="12" style="-fx-padding: 20 0 0 0;">
+            <HBox spacing="10" alignment="CENTER_LEFT" style="-fx-background-color: rgba(255,255,255,0.1); -fx-background-radius: 10; -fx-padding: 12 16;">
+                <Label text="✓" style="-fx-text-fill: #10b981; -fx-font-size: 16px; -fx-font-weight: bold;"/>
+                <Label text="Ouverture de compte gratuite" style="-fx-text-fill: white; -fx-font-size: 13px;"/>
+            </HBox>
+            <HBox spacing="10" alignment="CENTER_LEFT" style="-fx-background-color: rgba(255,255,255,0.1); -fx-background-radius: 10; -fx-padding: 12 16;">
+                <Label text="✓" style="-fx-text-fill: #10b981; -fx-font-size: 16px; -fx-font-weight: bold;"/>
+                <Label text="Gestion en ligne 24/7" style="-fx-text-fill: white; -fx-font-size: 13px;"/>
+            </HBox>
+            <HBox spacing="10" alignment="CENTER_LEFT" style="-fx-background-color: rgba(255,255,255,0.1); -fx-background-radius: 10; -fx-padding: 12 16;">
+                <Label text="✓" style="-fx-text-fill: #10b981; -fx-font-size: 16px; -fx-font-weight: bold;"/>
+                <Label text="Support client dédié" style="-fx-text-fill: white; -fx-font-size: 13px;"/>
+            </HBox>
+        </VBox>
+    </VBox>
+    
+    
+    <ScrollPane fitToWidth="true" HBox.hgrow="ALWAYS" style="-fx-background-color: #f8fafc; -fx-background: #f8fafc;">
+        <VBox alignment="CENTER" style="-fx-padding: 40;">
+            <VBox spacing="24" maxWidth="520" 
+                  style="-fx-background-color: white; -fx-padding: 40; -fx-background-radius: 20; -fx-effect: dropshadow(gaussian, rgba(34, 89, 214, 0.12), 25, 0, 0, 10);">
+                
+                
+                <VBox alignment="CENTER" spacing="8">
+                    <Label text="Créer un compte" style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #1e293b;"/>
+                    <Label text="Remplissez le formulaire pour ouvrir votre compte" style="-fx-font-size: 14px; -fx-text-fill: #64748b;"/>
+                </VBox>
+                
+                
+                <VBox spacing="18">
+                    
+                    <HBox spacing="16">
+                        <VBox spacing="6" HBox.hgrow="ALWAYS">
+                            <Label text="Nom *" style="-fx-font-size: 13px; -fx-font-weight: 600; -fx-text-fill: #475569;"/>
+                            <TextField fx:id="nomField" promptText="Votre nom" 
+                                       style="-fx-background-color: #f8fafc; -fx-background-radius: 10; -fx-border-color: #e2e8f0; -fx-border-radius: 10; -fx-border-width: 1.5; -fx-padding: 12 14; -fx-font-size: 14px;"/>
+                            <Label fx:id="nomError" style="-fx-text-fill: #ef4444; -fx-font-size: 11px;" visible="false" managed="false"/>
+                        </VBox>
+                        <VBox spacing="6" HBox.hgrow="ALWAYS">
+                            <Label text="Prénom *" style="-fx-font-size: 13px; -fx-font-weight: 600; -fx-text-fill: #475569;"/>
+                            <TextField fx:id="prenomField" promptText="Votre prénom" 
+                                       style="-fx-background-color: #f8fafc; -fx-background-radius: 10; -fx-border-color: #e2e8f0; -fx-border-radius: 10; -fx-border-width: 1.5; -fx-padding: 12 14; -fx-font-size: 14px;"/>
+                            <Label fx:id="prenomError" style="-fx-text-fill: #ef4444; -fx-font-size: 11px;" visible="false" managed="false"/>
+                        </VBox>
+                    </HBox>
+                    
+                    
+                    <VBox spacing="6">
+                        <Label text="Adresse Email *" style="-fx-font-size: 13px; -fx-font-weight: 600; -fx-text-fill: #475569;"/>
+                        <TextField fx:id="emailField" promptText="exemple@email.com" 
+                                   style="-fx-background-color: #f8fafc; -fx-background-radius: 10; -fx-border-color: #e2e8f0; -fx-border-radius: 10; -fx-border-width: 1.5; -fx-padding: 12 14; -fx-font-size: 14px;"/>
+                        <Label fx:id="emailError" style="-fx-text-fill: #ef4444; -fx-font-size: 11px;" visible="false" managed="false"/>
+                    </VBox>
+                    
+                    
+                    <HBox spacing="16">
+                        <VBox spacing="6" HBox.hgrow="ALWAYS">
+                            <Label text="Téléphone *" style="-fx-font-size: 13px; -fx-font-weight: 600; -fx-text-fill: #475569;"/>
+                            <TextField fx:id="telephoneField" promptText="+216 XX XXX XXX" 
+                                       style="-fx-background-color: #f8fafc; -fx-background-radius: 10; -fx-border-color: #e2e8f0; -fx-border-radius: 10; -fx-border-width: 1.5; -fx-padding: 12 14; -fx-font-size: 14px;"/>
+                            <Label fx:id="telephoneError" style="-fx-text-fill: #ef4444; -fx-font-size: 11px;" visible="false" managed="false"/>
+                        </VBox>
+                        <VBox spacing="6" HBox.hgrow="ALWAYS">
+                            <Label text="CIN *" style="-fx-font-size: 13px; -fx-font-weight: 600; -fx-text-fill: #475569;"/>
+                            <TextField fx:id="cinField" promptText="8 chiffres" 
+                                       style="-fx-background-color: #f8fafc; -fx-background-radius: 10; -fx-border-color: #e2e8f0; -fx-border-radius: 10; -fx-border-width: 1.5; -fx-padding: 12 14; -fx-font-size: 14px;"/>
+                            <Label fx:id="cinError" style="-fx-text-fill: #ef4444; -fx-font-size: 11px;" visible="false" managed="false"/>
+                        </VBox>
+                    </HBox>
+                    
+                    
+                    <VBox spacing="6">
+                        <Label text="Date de naissance *" style="-fx-font-size: 13px; -fx-font-weight: 600; -fx-text-fill: #475569;"/>
+                        <DatePicker fx:id="dateNaissanceField" promptText="Sélectionnez votre date" maxWidth="Infinity"
+                                    style="-fx-background-color: #f8fafc; -fx-background-radius: 10;"/>
+                        <Label fx:id="dateNaissanceError" style="-fx-text-fill: #ef4444; -fx-font-size: 11px;" visible="false" managed="false"/>
+                    </VBox>
+                    
+                    
+                    <VBox spacing="6">
+                        <Label text="Adresse *" style="-fx-font-size: 13px; -fx-font-weight: 600; -fx-text-fill: #475569;"/>
+                        <TextArea fx:id="adresseField" promptText="Votre adresse complète" prefRowCount="2"
+                                  style="-fx-background-color: #f8fafc; -fx-background-radius: 10; -fx-padding: 10; -fx-font-size: 14px;"/>
+                        <Label fx:id="adresseError" style="-fx-text-fill: #ef4444; -fx-font-size: 11px;" visible="false" managed="false"/>
+                    </VBox>
+                    
+                    
+                    <HBox spacing="16">
+                        <VBox spacing="6" HBox.hgrow="ALWAYS">
+                            <Label text="Mot de passe *" style="-fx-font-size: 13px; -fx-font-weight: 600; -fx-text-fill: #475569;"/>
+                            <StackPane>
+                                <PasswordField fx:id="passwordField" promptText="Min. 8 caractères" 
+                                               style="-fx-background-color: #f8fafc; -fx-background-radius: 10; -fx-border-color: #e2e8f0; -fx-border-radius: 10; -fx-border-width: 1.5; -fx-padding: 12 14; -fx-font-size: 14px;"/>
+                                <TextField fx:id="passwordVisible" promptText="Min. 8 caractères" visible="false" managed="false"
+                                           style="-fx-background-color: #f8fafc; -fx-background-radius: 10; -fx-border-color: #e2e8f0; -fx-border-radius: 10; -fx-border-width: 1.5; -fx-padding: 12 14; -fx-font-size: 14px;"/>
+                                <Label fx:id="togglePassword" text="👁" onMouseClicked="#togglePasswordVisibility"
+                                       style="-fx-font-size: 14px; -fx-cursor: hand; -fx-padding: 0 10 0 0; -fx-text-fill: #94a3b8;"
+                                       StackPane.alignment="CENTER_RIGHT"/>
+                            </StackPane>
+                            <Label fx:id="passwordError" style="-fx-text-fill: #ef4444; -fx-font-size: 11px;" visible="false" managed="false"/>
+                        </VBox>
+                        <VBox spacing="6" HBox.hgrow="ALWAYS">
+                            <Label text="Confirmer *" style="-fx-font-size: 13px; -fx-font-weight: 600; -fx-text-fill: #475569;"/>
+                            <StackPane>
+                                <PasswordField fx:id="confirmPasswordField" promptText="Retapez le mot de passe" 
+                                               style="-fx-background-color: #f8fafc; -fx-background-radius: 10; -fx-border-color: #e2e8f0; -fx-border-radius: 10; -fx-border-width: 1.5; -fx-padding: 12 14; -fx-font-size: 14px;"/>
+                                <TextField fx:id="confirmPasswordVisible" promptText="Retapez le mot de passe" visible="false" managed="false"
+                                           style="-fx-background-color: #f8fafc; -fx-background-radius: 10; -fx-border-color: #e2e8f0; -fx-border-radius: 10; -fx-border-width: 1.5; -fx-padding: 12 14; -fx-font-size: 14px;"/>
+                                <Label fx:id="toggleConfirmPassword" text="👁" onMouseClicked="#toggleConfirmPasswordVisibility"
+                                       style="-fx-font-size: 14px; -fx-cursor: hand; -fx-padding: 0 10 0 0; -fx-text-fill: #94a3b8;"
+                                       StackPane.alignment="CENTER_RIGHT"/>
+                            </StackPane>
+                            <Label fx:id="confirmPasswordError" style="-fx-text-fill: #ef4444; -fx-font-size: 11px;" visible="false" managed="false"/>
+                        </VBox>
+                    </HBox>
+                    
+                    
+                    <Label text="Le mot de passe doit contenir au moins 8 caractères, une majuscule, une minuscule et un chiffre" 
+                           style="-fx-font-size: 12px; -fx-text-fill: #94a3b8; -fx-padding: 0 0 0 4;" wrapText="true"/>
+                    
+                    
+                    <Label fx:id="errorMessage" wrapText="true" visible="false" managed="false"
+                           style="-fx-text-fill: #dc2626; -fx-font-size: 13px; -fx-padding: 12; -fx-background-color: #fee2e2; -fx-background-radius: 10;"/>
+                    
+                    
+                    <Label fx:id="successMessage" wrapText="true" visible="false" managed="false"
+                           style="-fx-text-fill: #065f46; -fx-font-size: 13px; -fx-padding: 12; -fx-background-color: #d1fae5; -fx-background-radius: 10;"/>
+                    
+                    <VBox spacing="4" alignment="CENTER">
+                        <HBox spacing="10" alignment="CENTER_LEFT">
+                            <Button fx:id="captchaButton" text="🔒 Vérifier que vous n'êtes pas un robot" onAction="#openCaptchaPopup"
+                                    prefHeight="42" maxWidth="Infinity"
+                                    style="-fx-background-color: #f8fafc; -fx-border-color: #cbd5e1; -fx-border-radius: 8; -fx-background-radius: 8; -fx-font-size: 13px; -fx-text-fill: #475569; -fx-cursor: hand;"/>
+                            <Label fx:id="captchaStatus" text="" style="-fx-font-size: 18px;" visible="false" managed="false"/>
+                        </HBox>
+                        <Label fx:id="captchaError" style="-fx-text-fill: #ef4444; -fx-font-size: 12px;" visible="false" managed="false"/>
+                    </VBox>
+                    
+                    <Button fx:id="signupButton" text="Créer mon compte" onAction="#handleSignup" 
+                            prefHeight="50" maxWidth="Infinity"
+                            style="-fx-background-color: linear-gradient(to right, #2259d6, #2c83fe); -fx-text-fill: white; -fx-font-size: 15px; -fx-font-weight: bold; -fx-background-radius: 10; -fx-cursor: hand;"/>
+                    
+                    
+                    <HBox alignment="CENTER">
+                        <ProgressIndicator fx:id="loadingIndicator" visible="false" managed="false" prefWidth="30" prefHeight="30"/>
+                    </HBox>
+                </VBox>
+                
+                
+                <HBox alignment="CENTER" spacing="6">
+                    <Label text="Déjà inscrit ?" style="-fx-font-size: 14px; -fx-text-fill: #64748b;"/>
+                    <Hyperlink fx:id="loginLink" text="Se connecter" onAction="#handleGoToLogin"
+                               style="-fx-font-size: 14px; -fx-text-fill: #2259d6; -fx-font-weight: 600;"/>
+                </HBox>
+            </VBox>
+        </VBox>
+    </ScrollPane>
+</HBox>

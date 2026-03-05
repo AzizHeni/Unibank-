@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="controllers.client.ClientCompteController"
+      spacing="25" style="-fx-padding: 30;">
+
+    <HBox spacing="15" alignment="CENTER_LEFT">
+        <Label text="💼" style="-fx-font-size: 22px;"/>
+        <VBox HBox.hgrow="ALWAYS">
+            <Label text="Mon Compte Bancaire" style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #1e293b;"/>
+            <Label fx:id="compteStatusLabel" text="Chargement..." style="-fx-font-size: 12px; -fx-text-fill: #94a3b8;"/>
+        </VBox>
+        <Button fx:id="editCompteBtn" text="✏ Modifier" onAction="#handleEditCompte"
+                style="-fx-background-color: #f1f5f9; -fx-text-fill: #2259d6; -fx-font-size: 12px; -fx-font-weight: 600; -fx-padding: 8 18; -fx-background-radius: 8; -fx-cursor: hand;"/>
+    </HBox>
+
+    <VBox fx:id="compteContent" spacing="20">
+
+        <HBox spacing="15">
+            <VBox HBox.hgrow="ALWAYS" spacing="8"
+                  style="-fx-background-color: linear-gradient(to bottom right, #2259d6, #2c83fe); -fx-padding: 25; -fx-background-radius: 16;">
+                <Label text="Solde disponible" style="-fx-font-size: 12px; -fx-text-fill: rgba(255,255,255,0.8);"/>
+                <Label fx:id="soldeLabel" text="0.00 DT" style="-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+                <HBox spacing="8" alignment="CENTER_LEFT">
+                    <Label text="N°" style="-fx-font-size: 11px; -fx-text-fill: rgba(255,255,255,0.7);"/>
+                    <Label fx:id="numeroCompteLabel" text="---" style="-fx-font-size: 13px; -fx-text-fill: white; -fx-font-weight: 500;"/>
+                </HBox>
+            </VBox>
+
+            <VBox spacing="12" HBox.hgrow="ALWAYS">
+                <VBox spacing="6"
+                      style="-fx-background-color: white; -fx-padding: 18; -fx-background-radius: 12; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.04), 8, 0, 0, 2);">
+                    <Label text="Type de compte" style="-fx-font-size: 11px; -fx-text-fill: #94a3b8;"/>
+                    <Label fx:id="typeCompteLabel" text="-" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #1e293b;"/>
+                </VBox>
+                <VBox spacing="6"
+                      style="-fx-background-color: white; -fx-padding: 18; -fx-background-radius: 12; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.04), 8, 0, 0, 2);">
+                    <Label text="Date d'ouverture" style="-fx-font-size: 11px; -fx-text-fill: #94a3b8;"/>
+                    <Label fx:id="dateOuvertureLabel" text="-" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #1e293b;"/>
+                </VBox>
+            </VBox>
+        </HBox>
+
+        <HBox spacing="15">
+            <VBox HBox.hgrow="ALWAYS" spacing="6"
+                  style="-fx-background-color: white; -fx-padding: 18; -fx-background-radius: 12; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.04), 8, 0, 0, 2);">
+                <Label text="Total Entrees" style="-fx-font-size: 11px; -fx-text-fill: #64748b;"/>
+                <Label fx:id="totalEntreesLabel" text="0.00 DT" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #16a34a;"/>
+            </VBox>
+            <VBox HBox.hgrow="ALWAYS" spacing="6"
+                  style="-fx-background-color: white; -fx-padding: 18; -fx-background-radius: 12; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.04), 8, 0, 0, 2);">
+                <Label text="Total Sorties" style="-fx-font-size: 11px; -fx-text-fill: #64748b;"/>
+                <Label fx:id="totalSortiesLabel" text="0.00 DT" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #dc2626;"/>
+            </VBox>
+            <VBox HBox.hgrow="ALWAYS" spacing="6"
+                  style="-fx-background-color: white; -fx-padding: 18; -fx-background-radius: 12; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.04), 8, 0, 0, 2);">
+                <Label text="Nb Transactions" style="-fx-font-size: 11px; -fx-text-fill: #64748b;"/>
+                <Label fx:id="nbTransactionsLabel" text="0" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #2259d6;"/>
+            </VBox>
+        </HBox>
+
+        <VBox spacing="12"
+              style="-fx-background-color: white; -fx-padding: 20; -fx-background-radius: 12; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.04), 8, 0, 0, 2);">
+            <HBox spacing="12" alignment="CENTER_LEFT">
+                <Label text="Dernieres transactions" style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #1e293b;"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label text="Periode:" style="-fx-font-size: 11px; -fx-text-fill: #64748b;"/>
+                <DatePicker fx:id="extraitDebutPicker" promptText="Date debut" prefWidth="135"
+                            style="-fx-font-size: 11px;"/>
+                <Label text="au" style="-fx-font-size: 11px; -fx-text-fill: #64748b;"/>
+                <DatePicker fx:id="extraitFinPicker" promptText="Date fin" prefWidth="135"
+                            style="-fx-font-size: 11px;"/>
+                <Button text="Exporter PDF" onAction="#handleExportExtrait"
+                        style="-fx-background-color: #2259d6; -fx-text-fill: white; -fx-font-size: 11px; -fx-font-weight: 600; -fx-padding: 8 14; -fx-background-radius: 8; -fx-cursor: hand;"/>
+            </HBox>
+            <VBox fx:id="recentTransactionsContainer" spacing="8">
+                <Label text="Aucune transaction" style="-fx-text-fill: #94a3b8; -fx-font-size: 13px;"/>
+            </VBox>
+        </VBox>
+    </VBox>
+
+    <VBox fx:id="noCompteView" visible="false" managed="false" alignment="CENTER" spacing="15" style="-fx-padding: 60;">
+        <Label text="💼" style="-fx-font-size: 50px;"/>
+        <Label text="Aucun compte bancaire" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #1e293b;"/>
+        <Label text="Votre compte sera cree automatiquement apres approbation par l'administration."
+               style="-fx-font-size: 14px; -fx-text-fill: #64748b;" wrapText="true" textAlignment="CENTER" maxWidth="400"/>
+    </VBox>
+</VBox>

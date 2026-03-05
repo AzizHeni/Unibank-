@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="controllers.client.ClientTransactionController">
+
+    <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS"
+                style="-fx-background-color: transparent; -fx-background: transparent; -fx-border-color: transparent;">
+        <VBox spacing="25" style="-fx-padding: 30;">
+
+            <HBox spacing="15" alignment="CENTER_LEFT">
+                <Label text="💸" style="-fx-font-size: 22px;"/>
+                <VBox HBox.hgrow="ALWAYS">
+                    <Label text="Mes Transactions" style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #1e293b;"/>
+                    <Label fx:id="transactionStatusLabel" text="" style="-fx-font-size: 12px; -fx-text-fill: #94a3b8;"/>
+                </VBox>
+                <Button onAction="#refreshTransactions"
+                        style="-fx-background-color: #f1f5f9; -fx-padding: 10; -fx-background-radius: 8; -fx-cursor: hand;">
+                    <graphic><Label text="🔄" style="-fx-font-size: 14px;"/></graphic>
+                </Button>
+            </HBox>
+
+            <HBox spacing="15">
+                <VBox HBox.hgrow="ALWAYS" spacing="6"
+                      style="-fx-background-color: white; -fx-padding: 18; -fx-background-radius: 12; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.04), 8, 0, 0, 2);">
+                    <Label text="Virements" style="-fx-font-size: 11px; -fx-text-fill: #64748b;"/>
+                    <Label fx:id="virementsCountLabel" text="0" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #2259d6;"/>
+                </VBox>
+                <VBox HBox.hgrow="ALWAYS" spacing="6"
+                      style="-fx-background-color: white; -fx-padding: 18; -fx-background-radius: 12; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.04), 8, 0, 0, 2);">
+                    <Label text="Retraits" style="-fx-font-size: 11px; -fx-text-fill: #64748b;"/>
+                    <Label fx:id="retraitsCountLabel" text="0" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #dc2626;"/>
+                </VBox>
+                <VBox HBox.hgrow="ALWAYS" spacing="6"
+                      style="-fx-background-color: white; -fx-padding: 18; -fx-background-radius: 12; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.04), 8, 0, 0, 2);">
+                    <Label text="Depots" style="-fx-font-size: 11px; -fx-text-fill: #64748b;"/>
+                    <Label fx:id="depotsCountLabel" text="0" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #16a34a;"/>
+                </VBox>
+            </HBox>
+
+            <VBox fx:id="transactionFormContainer" spacing="15"
+                  style="-fx-background-color: white; -fx-padding: 20; -fx-background-radius: 12; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.04), 8, 0, 0, 2);">
+                <Label text="Nouvelle transaction" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #1e293b;"/>
+
+                <HBox spacing="15" alignment="CENTER_LEFT">
+                    <VBox spacing="6" HBox.hgrow="ALWAYS">
+                        <Label text="Type" style="-fx-font-size: 12px; -fx-text-fill: #64748b;"/>
+                        <ComboBox fx:id="typeCombo" prefWidth="200" promptText="Choisir le type" maxWidth="1.7976931348623157E308"
+                                  style="-fx-background-color: #f8fafc; -fx-border-color: #e2e8f0; -fx-border-radius: 8; -fx-background-radius: 8;"/>
+                    </VBox>
+                    <VBox spacing="6" HBox.hgrow="ALWAYS">
+                        <Label text="Montant (DT)" style="-fx-font-size: 12px; -fx-text-fill: #64748b;"/>
+                        <TextField fx:id="montantField" promptText="0.00"
+                                   style="-fx-background-color: #f8fafc; -fx-border-color: #e2e8f0; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 10;"/>
+                    </VBox>
+                </HBox>
+
+                <VBox fx:id="destinationBox" spacing="6" visible="false" managed="false">
+                    <Label text="Numero compte destinataire" style="-fx-font-size: 12px; -fx-text-fill: #64748b;"/>
+                    <TextField fx:id="destinationField" promptText="UBxxxxxxxxxx"
+                               style="-fx-background-color: #f8fafc; -fx-border-color: #e2e8f0; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 10;"/>
+                </VBox>
+
+                <VBox spacing="6">
+                    <Label text="Description" style="-fx-font-size: 12px; -fx-text-fill: #64748b;"/>
+                    <TextField fx:id="descriptionField" promptText="Description de la transaction"
+                               style="-fx-background-color: #f8fafc; -fx-border-color: #e2e8f0; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 10;"/>
+                </VBox>
+
+                <HBox spacing="10">
+                    <Button fx:id="submitBtn" text="Effectuer" onAction="#handleSubmitTransaction"
+                            style="-fx-background-color: #2259d6; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 12 30; -fx-background-radius: 8; -fx-cursor: hand;"/>
+                </HBox>
+            </VBox>
+
+            <VBox spacing="12"
+                  style="-fx-background-color: white; -fx-padding: 20; -fx-background-radius: 12; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.04), 8, 0, 0, 2);">
+
+                <Label text="Historique" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #1e293b;"/>
+
+                <ScrollPane fitToHeight="true" hbarPolicy="AS_NEEDED" vbarPolicy="NEVER"
+                            style="-fx-background: transparent; -fx-background-color: transparent; -fx-border-color: transparent; -fx-padding: 0;">
+                    <HBox spacing="10" alignment="CENTER_LEFT" style="-fx-padding: 4 0;">
+                        <Label text="Du:" style="-fx-font-size: 12px; -fx-text-fill: #64748b;"/>
+                        <DatePicker fx:id="dateDebutFilter" promptText="Date debut" prefWidth="140"
+                                    style="-fx-font-size: 12px;"/>
+                        <Label text="Au:" style="-fx-font-size: 12px; -fx-text-fill: #64748b;"/>
+                        <DatePicker fx:id="dateFinFilter" promptText="Date fin" prefWidth="140"
+                                    style="-fx-font-size: 12px;"/>
+                        <Button text="Extrait PDF" onAction="#handleExportExtrait"
+                                style="-fx-background-color: #2259d6; -fx-text-fill: white; -fx-font-size: 12px; -fx-font-weight: 600; -fx-padding: 8 14; -fx-background-radius: 8; -fx-cursor: hand;"/>
+                        <TextField fx:id="searchField" promptText="🔍 Rechercher..."
+                                   prefWidth="200"
+                                   style="-fx-background-color: #f8fafc; -fx-border-color: #e2e8f0; -fx-border-radius: 20; -fx-background-radius: 20; -fx-padding: 8 16; -fx-font-size: 12px;"/>
+                        <ComboBox fx:id="filterCombo" prefWidth="140"
+                                  style="-fx-background-color: #f8fafc; -fx-border-color: #e2e8f0; -fx-border-radius: 6; -fx-background-radius: 6; -fx-font-size: 12px;"/>
+                    </HBox>
+                </ScrollPane>
+
+                <VBox fx:id="transactionsListContainer" spacing="10">
+                    <Label text="Aucune transaction" style="-fx-text-fill: #94a3b8; -fx-font-size: 13px;"/>
+                </VBox>
+
+                <HBox spacing="12" alignment="CENTER" style="-fx-padding: 10 0 0 0;">
+                    <Button fx:id="prevPageBtn" text="← Precedent" onAction="#handlePrevPage" disable="true"
+                            style="-fx-background-color: #f1f5f9; -fx-text-fill: #64748b; -fx-font-size: 12px; -fx-font-weight: 500; -fx-padding: 8 18; -fx-background-radius: 8; -fx-cursor: hand;"/>
+                    <Label fx:id="pageInfoLabel" text="Page 1 / 1"
+                           style="-fx-font-size: 12px; -fx-text-fill: #94a3b8; -fx-font-weight: 500; -fx-padding: 0 12;"/>
+                    <Button fx:id="nextPageBtn" text="Suivant →" onAction="#handleNextPage" disable="true"
+                            style="-fx-background-color: #f1f5f9; -fx-text-fill: #64748b; -fx-font-size: 12px; -fx-font-weight: 500; -fx-padding: 8 18; -fx-background-radius: 8; -fx-cursor: hand;"/>
+                </HBox>
+            </VBox>
+
+        </VBox>
+    </ScrollPane>
+</VBox>

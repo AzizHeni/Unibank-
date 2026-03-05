@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controllers.client.AddCarteController"
+            prefWidth="520" prefHeight="620"
+            style="-fx-background-color:#F5F7FA;">
+
+    <!-- HEADER -->
+    <top>
+        <VBox alignment="CENTER" spacing="8"
+              style="-fx-padding:28;
+                     -fx-background-color: linear-gradient(to right, #2259d6, #2c83fe);">
+            <Label text="💳 Nouvelle Carte UniBank+"
+                   style="-fx-text-fill:white; -fx-font-size:22px; -fx-font-weight:bold;"/>
+            <Label text="Remplissez le formulaire ci-dessous"
+                   style="-fx-text-fill:rgba(255,255,255,0.8); -fx-font-size:13px;"/>
+        </VBox>
+    </top>
+
+    <!-- FORM -->
+    <center>
+        <StackPane>
+            <VBox spacing="18" alignment="CENTER" maxWidth="380"
+                  style="-fx-background-color:white; -fx-padding:35;
+                         -fx-background-radius:20;
+                         -fx-effect:dropshadow(gaussian,rgba(0,0,0,0.08),25,0,0,8);">
+
+                <Label text="Informations de la carte"
+                       style="-fx-font-size:15px; -fx-font-weight:bold; -fx-text-fill:#0F2A44;"/>
+
+                <!-- Type de carte -->
+                <ComboBox fx:id="typeCarteBox" promptText="Type de carte"
+                          maxWidth="320"
+                          style="-fx-background-radius:10; -fx-background-color:#F1F5F9;"/>
+
+                <!-- Plafond (auto) -->
+                <TextField fx:id="plafondField" promptText="Plafond automatique"
+                           editable="false" maxWidth="320"
+                           style="-fx-background-radius:10; -fx-background-color:#F1F5F9;"/>
+
+                <!-- Devise -->
+                <ComboBox fx:id="deviseBox" promptText="Devise"
+                          maxWidth="320"
+                          style="-fx-background-radius:10; -fx-background-color:#F1F5F9;"/>
+
+                <!-- Adresse -->
+                <TextField fx:id="adresseField" promptText="Adresse de facturation"
+                           maxWidth="320"
+                           style="-fx-background-radius:10; -fx-background-color:#F1F5F9;"/>
+
+                <!-- Confirmation -->
+                <CheckBox fx:id="confirmCheck"
+                          text="Je confirme les informations saisies"
+                          style="-fx-text-fill:#334155;"/>
+
+                <!-- Submit -->
+                <Button text="Demander la carte" onAction="#submit"
+                        maxWidth="320"
+                        style="-fx-background-color:linear-gradient(to right, #2259d6, #2c83fe);
+                               -fx-text-fill:white; -fx-background-radius:25;
+                               -fx-padding:12 45; -fx-font-size:14px; -fx-font-weight:bold;"/>
+
+                <!-- Message feedback -->
+                <Label fx:id="messageLabel"
+                       style="-fx-text-fill:#f59e0b; -fx-font-weight:bold;"/>
+
+            </VBox>
+        </StackPane>
+    </center>
+</BorderPane>
