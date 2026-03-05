@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="de25bf9e-c7b7-4e97-b79a-f88045920b2b" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/unibank+" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/unibank+/src/main/java/services/Reclamtion/ToxicityService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/unibank+/src/main/resources/views/client/AjouterReclamation.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/unibank+/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/unibank+/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/unibank+/src/main/java/controllers/admin/AdminCompteController.java" beforeDir="false" afterPath="$PROJECT_DIR$/unibank+/src/main/java/controllers/admin/AdminCompteController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/unibank+/src/main/java/controllers/admin/AdminDashboardController.java" beforeDir="false" afterPath="$PROJECT_DIR$/unibank+/src/main/java/controllers/admin/AdminDashboardController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/unibank+/src/main/java/controllers/admin/AdminTransactionController.java" beforeDir="false" afterPath="$PROJECT_DIR$/unibank+/src/main/java/controllers/admin/AdminTransactionController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/unibank+/src/main/java/controllers/admin/ContratAdminController.java" beforeDir="false" afterPath="$PROJECT_DIR$/unibank+/src/main/java/controllers/admin/ContratAdminController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/unibank+/src/main/java/controllers/admin/CreditAdminController.java" beforeDir="false" afterPath="$PROJECT_DIR$/unibank+/src/main/java/controllers/admin/CreditAdminController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/unibank+/src/main/java/controllers/auth/ForgotPasswordController.java" beforeDir="false" afterPath="$PROJECT_DIR$/unibank+/src/main/java/controllers/auth/ForgotPasswordController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/unibank+/src/main/java/controllers/auth/LoginController.java" beforeDir="false" afterPath="$PROJECT_DIR$/unibank+/src/main/java/controllers/auth/LoginController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/unibank+/src/main/java/controllers/auth/ResetPasswordController.java" beforeDir="false" afterPath="$PROJECT_DIR$/unibank+/src/main/java/controllers/auth/ResetPasswordController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/unibank+/src/main/java/controllers/auth/SignupController.java" beforeDir="false" afterPath="$PROJECT_DIR$/unibank+/src/main/java/controllers/auth/SignupController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/unibank+/src/main/java/controllers/auth/VerificationController.java" beforeDir="false" afterPath="$PROJECT_DIR$/unibank+/src/main/java/controllers/auth/VerificationController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/unibank+/src/main/java/controllers/client/ClientCompteController.java" beforeDir="false" afterPath="$PROJECT_DIR$/unibank+/src/main/java/controllers/client/ClientCompteController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/unibank+/src/main/java/controllers/client/ClientContratController.java" beforeDir="false" afterPath="$PROJECT_DIR$/unibank+/src/main/java/controllers/client/ClientContratController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/unibank+/src/main/java/controllers/client/ClientCreditController.java" beforeDir="false" afterPath="$PROJECT_DIR$/unibank+/src/main/java/controllers/client/ClientCreditController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/unibank+/src/main/java/controllers/client/ClientDashboardController.java" beforeDir="false" afterPath="$PROJECT_DIR$/unibank+/src/main/java/controllers/client/ClientDashboardController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/unibank+/src/main/java/controllers/client/ClientTransactionController.java" beforeDir="false" afterPath="$PROJECT_DIR$/unibank+/src/main/java/controllers/client/ClientTransactionController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/unibank+/src/main/java/models/ClientStatus.java" beforeDir="false" afterPath="$PROJECT_DIR$/unibank+/src/main/java/models/ClientStatus.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/unibank+/src/main/java/models/Compte.java" beforeDir="false" afterPath="$PROJECT_DIR$/unibank+/src/main/java/models/Compte.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/unibank+/src/main/java/models/Credit.java" beforeDir="false" afterPath="$PROJECT_DIR$/unibank+/src/main/java/models/Credit.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/unibank+/src/main/java/models/CreditStatus.java" beforeDir="false" afterPath="$PROJECT_DIR$/unibank+/src/main/java/models/CreditStatus.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/unibank+/src/main/java/models/HistoriqueConnexion.java" beforeDir="false" afterPath="$PROJECT_DIR$/unibank+/src/main/java/models/HistoriqueConnexion.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/unibank+/src/main/java/models/Session.java" beforeDir="false" afterPath="$PROJECT_DIR$/unibank+/src/main/java/models/Session.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/unibank+/src/main/java/models/TransactionType.java" beforeDir="false" afterPath="$PROJECT_DIR$/unibank+/src/main/java/models/TransactionType.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/unibank+/src/main/java/services/auth/EmailService.java" beforeDir="false" afterPath="$PROJECT_DIR$/unibank+/src/main/java/services/auth/EmailService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/unibank+/src/main/java/services/compte/CompteService.java" beforeDir="false" afterPath="$PROJECT_DIR$/unibank+/src/main/java/services/compte/CompteService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/unibank+/src/main/java/services/compte/TransactionService.java" beforeDir="false" afterPath="$PROJECT_DIR$/unibank+/src/main/java/services/compte/TransactionService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/unibank+/src/main/java/services/credit/ContratService.java" beforeDir="false" afterPath="$PROJECT_DIR$/unibank+/src/main/java/services/credit/ContratService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/unibank+/src/main/java/services/credit/CreditService.java" beforeDir="false" afterPath="$PROJECT_DIR$/unibank+/src/main/java/services/credit/CreditService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/unibank+/src/main/java/services/user/UtilisateurService.java" beforeDir="false" afterPath="$PROJECT_DIR$/unibank+/src/main/java/services/user/UtilisateurService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/unibank+/src/main/java/test/MainFX.java" beforeDir="false" afterPath="$PROJECT_DIR$/unibank+/src/main/java/test/MainFX.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/unibank+/src/main/java/utils/AlertUtils.java" beforeDir="false" afterPath="$PROJECT_DIR$/unibank+/src/main/java/utils/AlertUtils.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/unibank+/src/main/java/utils/ContractPDFGenerator.java" beforeDir="false" afterPath="$PROJECT_DIR$/unibank+/src/main/java/utils/ContractPDFGenerator.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/unibank+/src/main/java/utils/CreditUtils.java" beforeDir="false" afterPath="$PROJECT_DIR$/unibank+/src/main/java/utils/CreditUtils.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/unibank+/src/main/java/utils/DatabaseInitializer.java" beforeDir="false" afterPath="$PROJECT_DIR$/unibank+/src/main/java/utils/DatabaseInitializer.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/unibank+/src/main/java/utils/JwtUtils.java" beforeDir="false" afterPath="$PROJECT_DIR$/unibank+/src/main/java/utils/JwtUtils.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/unibank+/src/main/resources/styles/main.css" beforeDir="false" afterPath="$PROJECT_DIR$/unibank+/src/main/resources/styles/main.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/unibank+/src/main/resources/views/admin/admin_comptes.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/unibank+/src/main/resources/views/admin/admin_comptes.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/unibank+/src/main/resources/views/admin/admin_contrats.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/unibank+/src/main/resources/views/admin/admin_contrats.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/unibank+/src/main/resources/views/admin/admin_credits.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/unibank+/src/main/resources/views/admin/admin_credits.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/unibank+/src/main/resources/views/admin/admin_dashboard.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/unibank+/src/main/resources/views/admin/admin_dashboard.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/unibank+/src/main/resources/views/admin/admin_transactions.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/unibank+/src/main/resources/views/admin/admin_transactions.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/unibank+/src/main/resources/views/auth/login.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/unibank+/src/main/resources/views/auth/login.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/unibank+/src/main/resources/views/auth/signup.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/unibank+/src/main/resources/views/auth/signup.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/unibank+/src/main/resources/views/client/client_account.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/unibank+/src/main/resources/views/client/client_account.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/unibank+/src/main/resources/views/client/client_credit.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/unibank+/src/main/resources/views/client/client_credit.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/unibank+/src/main/resources/views/client/client_dashboard.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/unibank+/src/main/resources/views/client/client_dashboard.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/unibank+/src/main/resources/views/client/client_transactions.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/unibank+/src/main/resources/views/client/client_transactions.fxml" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/unibank+" />
+  </component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;AzizHeni&quot;
+  }
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/AzizHeni/Unibank-.git&quot;,
+    &quot;accountId&quot;: &quot;4b28ab32-104a-4f0f-92d4-8e7a6d0a13a1&quot;
+  }
+}</component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 5
+}</component>
+  <component name="ProjectId" id="3ANC7O381SyTeNkFowG3BGmfkIJ" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Maven.unibank-plus [compile].executor&quot;: &quot;Run&quot;,
+    &quot;Maven.unibank-plus [deploy].executor&quot;: &quot;Run&quot;,
+    &quot;Maven.unibank-plus [org.openjfx:javafx-maven-plugin:0.0.8:run].executor&quot;: &quot;Run&quot;,
+    &quot;Maven.unibank-plus [package].executor&quot;: &quot;Run&quot;,
+    &quot;Maven.unibank-plus [verify].executor&quot;: &quot;Run&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  }
+}</component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-9823dce3aa75-bf35d07a577b-intellij.indexing.shared.core-IU-252.28539.33" />
+        <option value="bundled-js-predefined-d6986cc7102b-a71380e98a7c-JavaScript-IU-252.28539.33" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="de25bf9e-c7b7-4e97-b79a-f88045920b2b" name="Changes" comment="" />
+      <created>1772423473008</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1772423473008</updated>
+      <workItem from="1772423474334" duration="1293000" />
+      <workItem from="1772435764525" duration="3192000" />
+      <workItem from="1772654234386" duration="558000" />
+      <workItem from="1772671604317" duration="4579000" />
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+</project>
