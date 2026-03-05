@@ -10,10 +10,6 @@ import com.twilio.type.PhoneNumber;
  */
 public class SmsService {
 
-    private static final String ACCOUNT_SID  = "ACb110f37d5b913222fcb522de4439ffdf";
-    private static final String AUTH_TOKEN   = "f01cc1f51415c7651bb9f1796a0d251d";
-    private static final String FROM_NUMBER  = "+15822286453";
-
     /**
      * Sends an SMS message to the given phone number.
      *
